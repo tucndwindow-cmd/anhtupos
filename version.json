@@ -2,7 +2,7 @@
   "name": "AN TU POS Professional",
   "version": "3.1.6",
   "release": "Commercial Stable Windows + Android 3.1.6",
-  "module": "Module158",
+  "module": 159,
   "release_name": "AN TU POS Professional 3.1.6",
   "notes": [
     "Sửa lỗi Codemagic beta getenv(...) must not be null trong Gradle Kotlin",
@@ -13,5 +13,6 @@
   ],
   "mobile_api_version": "3.1.6",
   "mobile_app_version": "3.1.6+31658",
-  "mobile_module": "Module158"
+  "mobile_module": "Module158",
+  "android_build": 31659
 }

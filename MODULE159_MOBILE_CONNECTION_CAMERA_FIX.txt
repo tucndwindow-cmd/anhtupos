@@ -1,0 +1,15 @@
+MODULE159 - MOBILE CONNECTION + CAMERA FIX
+
+Sửa lỗi chính:
+1. START_MOBILE_SERVER trước đây hiển thị api_token cũ, trong khi Android gửi giá trị nhập tay vào endpoint ghép nối một lần. Do allow_legacy_token=false nên mã cũ không bao giờ ghép nối được.
+2. Server giờ tạo và hiển thị đúng mã ghép nối một lần, hiệu lực 5 phút.
+3. Thêm MO_KET_NOI_DIEN_THOAI_MOT_CHAM.bat để bật server và QR theo đúng thứ tự.
+4. Thêm MO_CONG_FIREWALL_DIEN_THOAI.bat mở TCP 8765 trên Windows Firewall.
+5. Thêm KIEM_TRA_KET_NOI_DIEN_THOAI.bat kiểm tra /health.
+6. Camera Flutter có controller, xử lý lifecycle, lỗi cụ thể và nút thử lại.
+
+Cách thử:
+- Chạy MO_CONG_FIREWALL_DIEN_THOAI.bat một lần bằng quyền Administrator.
+- Chạy MO_KET_NOI_DIEN_THOAI_MOT_CHAM.bat.
+- Điện thoại và máy tính cùng Wi-Fi, không dùng mạng khách/Guest.
+- Nhập đúng http://IP_MAY_TINH:8765 và mã ghép nối một lần đang hiển thị.

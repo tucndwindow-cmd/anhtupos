@@ -290,7 +290,7 @@ class _ConnectPageState extends State<ConnectPage> {
     try {
       final normalizedHost = host.text.trim().replaceAll(RegExp(r'/+$'), '');
       final connectionToken = token.text.trim();
-      if (normalizedHost.isEmpty || connectionToken.isEmpty) throw const ApiException('Hãy quét QR hoặc nhập đầy đủ thông tin kết nối.');
+      if (normalizedHost.isEmpty || connectionToken.isEmpty) throw const ApiException('Hãy nhập địa chỉ dạng http://IP:8765 và mã ghép nối một lần đang còn hạn.');
       final publicApi = ApiClient(normalizedHost, '');
       final health = await publicApi.get('/health', null, const Duration(seconds: 6));
       if (mounted) setState(() => message = 'Đã tìm thấy ${health['name'] ?? 'ANTU POS'}. Đang ghép nối...');
@@ -313,7 +313,7 @@ class _ConnectPageState extends State<ConnectPage> {
       if (!mounted) return;
       Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => LoginPage(ApiClient(normalizedHost, deviceToken))));
     } catch (e) {
-      if (mounted) setState(() => message = '$e');
+      if (mounted) { final text='$e'; setState(() => message = text.contains('Failed host lookup') || text.contains('Connection refused') || text.contains('timed out') ? 'Không truy cập được máy tính. Hãy kiểm tra Mobile Server, cùng Wi-Fi, IP:8765 và Windows Firewall. Chi tiết: $text' : text); }
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -362,7 +362,7 @@ class _LoginPageState extends State<LoginPage> {
       final user = Map<String, dynamic>.from(await widget.api.post('/auth/login', {'username': username.text.trim(), 'password': password.text}));
       if (!mounted) return;
       Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => HomePage(widget.api, user)));
-    } catch (e) { if (mounted) setState(() => message = '$e'); }
+    } catch (e) { if (mounted) { final text='$e'; setState(() => message = text.contains('Failed host lookup') || text.contains('Connection refused') || text.contains('timed out') ? 'Không truy cập được máy tính. Hãy kiểm tra Mobile Server, cùng Wi-Fi, IP:8765 và Windows Firewall. Chi tiết: $text' : text); } }
     finally { if (mounted) setState(() => busy = false); }
   }
 
@@ -506,8 +506,78 @@ class _ProductsTabState extends State<ProductsTab>{
   @override Widget build(BuildContext context)=>Column(children:[Padding(padding:const EdgeInsets.fromLTRB(14,10,14,8),child:Row(children:[Expanded(child:TextField(controller:search,onChanged:(v){debounce?.cancel();debounce=Timer(const Duration(milliseconds:350),()=>load(v));},decoration:const InputDecoration(hintText:'Tên, SKU hoặc mã vạch',prefixIcon:Icon(Icons.search_rounded)))),const SizedBox(width:8),SizedBox(width:52,height:52,child:IconButton.filled(onPressed:scan,icon:const Icon(Icons.qr_code_scanner_rounded)))])),if(busy)const LinearProgressIndicator(),Expanded(child:RefreshIndicator(onRefresh:()=>load(search.text),child:items.isEmpty?ListView(children:const[Padding(padding:EdgeInsets.only(top:90),child:Center(child:Text('Không có sản phẩm phù hợp')))]):ListView.builder(padding:const EdgeInsets.fromLTRB(14,6,14,20),itemCount:items.length,itemBuilder:(_,i){final p=items[i];final stock=num.tryParse('${p['stock']??0}')??0;return Padding(padding:const EdgeInsets.only(bottom:10),child:Card(child:ListTile(contentPadding:const EdgeInsets.all(12),leading:Container(width:48,height:48,decoration:BoxDecoration(color:const Color(0xFFEAF2FD),borderRadius:BorderRadius.circular(14)),child:const Icon(Icons.inventory_2_outlined,color:brand)),title:Text('${p['name']??''}',maxLines:2,overflow:TextOverflow.ellipsis,style:const TextStyle(fontWeight:FontWeight.w700)),subtitle:Padding(padding:const EdgeInsets.only(top:5),child:Text('SKU ${p['sku']??'—'}  •  Tồn $stock ${p['unit']??''}')),trailing:Column(mainAxisAlignment:MainAxisAlignment.center,crossAxisAlignment:CrossAxisAlignment.end,children:[Text(money.format(num.tryParse('${p['selling_price']??0}')??0),style:const TextStyle(fontWeight:FontWeight.w800,color:brand)),const SizedBox(height:4),Icon(stock>0?Icons.add_circle_rounded:Icons.block,color:stock>0?brand:Colors.grey)]),onTap:stock<=0?null:()=>widget.onAdd(p))));}))) ]);
 }
 
-class ScannerPage extends StatefulWidget { const ScannerPage({required this.title,super.key}); final String title; @override State<ScannerPage> createState()=>_ScannerPageState(); }
-class _ScannerPageState extends State<ScannerPage>{bool returned=false;@override Widget build(BuildContext context)=>Scaffold(backgroundColor:Colors.black,appBar:AppBar(title:Text(widget.title)),body:Stack(children:[MobileScanner(onDetect:(capture){if(returned)return;final v=capture.barcodes.isEmpty?null:capture.barcodes.first.rawValue;if(v!=null&&v.isNotEmpty){returned=true;Navigator.pop(context,v);}}),Center(child:Container(width:260,height:260,decoration:BoxDecoration(border:Border.all(color:Colors.white,width:3),borderRadius:BorderRadius.circular(24)))),const Positioned(left:20,right:20,bottom:36,child:Text('Đưa mã vào giữa khung để quét tự động',textAlign:TextAlign.center,style:TextStyle(color:Colors.white,fontSize:15,fontWeight:FontWeight.w600))) ]));}
+class ScannerPage extends StatefulWidget {
+  const ScannerPage({required this.title, super.key});
+  final String title;
+  @override State<ScannerPage> createState() => _ScannerPageState();
+}
+
+class _ScannerPageState extends State<ScannerPage> with WidgetsBindingObserver {
+  final MobileScannerController controller = MobileScannerController(
+    facing: CameraFacing.back,
+    detectionSpeed: DetectionSpeed.noDuplicates,
+    formats: const [BarcodeFormat.qrCode, BarcodeFormat.code128, BarcodeFormat.ean13, BarcodeFormat.ean8],
+  );
+  bool returned = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) controller.start();
+    if (state == AppLifecycleState.inactive || state == AppLifecycleState.paused) controller.stop();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: Colors.black,
+    appBar: AppBar(title: Text(widget.title)),
+    body: Stack(children: [
+      MobileScanner(
+        controller: controller,
+        onDetect: (capture) {
+          if (returned) return;
+          for (final barcode in capture.barcodes) {
+            final value = barcode.rawValue;
+            if (value != null && value.trim().isNotEmpty) {
+              returned = true;
+              controller.stop();
+              Navigator.pop(context, value);
+              return;
+            }
+          }
+        },
+        errorBuilder: (context, error) => Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              const Icon(Icons.no_photography_outlined, color: Colors.white, size: 64),
+              const SizedBox(height: 16),
+              const Text('Không thể khởi động camera', style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 10),
+              Text('${error.errorDetails?.message ?? error.errorCode}', textAlign: TextAlign.center, style: const TextStyle(color: Colors.white70)),
+              const SizedBox(height: 18),
+              FilledButton.icon(onPressed: () async { await controller.stop(); await controller.start(); }, icon: const Icon(Icons.refresh), label: const Text('THỬ LẠI')),
+            ]),
+          ),
+        ),
+      ),
+      Center(child: Container(width:260,height:260,decoration:BoxDecoration(border:Border.all(color:Colors.white,width:3),borderRadius:BorderRadius.circular(24)))),
+      const Positioned(left:20,right:20,bottom:36,child:Text('Đưa mã vào giữa khung để quét tự động',textAlign:TextAlign.center,style:TextStyle(color:Colors.white,fontSize:15,fontWeight:FontWeight.w600))),
+    ]),
+  );
+}
 
 class CartTab extends StatefulWidget { const CartTab(this.api,this.cart,this.onChanged,{super.key});final ApiClient api;final Map<int,CartItem> cart;final VoidCallback onChanged;@override State<CartTab> createState()=>_CartTabState(); }
 class _CartTabState extends State<CartTab>{bool busy=false;double discount=0;String paymentMethod='cash';double get original=>widget.cart.values.fold(0,(s,i)=>s+i.subtotal);double get total=>(original-discount).clamp(0,double.infinity);void changed(){setState((){});widget.onChanged();}
