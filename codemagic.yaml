@@ -1,0 +1,58 @@
+workflows:
+  antu-pos-android:
+    name: ANTU POS Android Commercial
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+
+    environment:
+      flutter: stable
+      java: 17
+
+    working_directory: mobile_app
+
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+          include: true
+          source: true
+
+    scripts:
+      - name: Create Android platform when missing
+        script: |
+          if [ ! -d "android" ]; then
+            flutter create --platforms=android --org vn.antupos --project-name antu_pos_mobile .
+          fi
+
+      - name: Install packages
+        script: flutter pub get
+
+      - name: Analyze source
+        script: flutter analyze --no-fatal-infos
+
+      - name: Run tests
+        script: flutter test
+
+      - name: Build release APK
+        script: flutter build apk --release
+
+      - name: Verify and export APK
+        script: |
+          APK_PATH="build/app/outputs/flutter-apk/app-release.apk"
+          echo "Checking APK at: $APK_PATH"
+          ls -lah build/app/outputs/flutter-apk/ || true
+
+          if [ ! -f "$APK_PATH" ]; then
+            echo "ERROR: APK was not found."
+            exit 1
+          fi
+
+          mkdir -p "$CM_EXPORT_DIR"
+          cp "$APK_PATH" "$CM_EXPORT_DIR/ANTU_POS_v3.1.6_build31652.apk"
+          echo "APK copied to CM_EXPORT_DIR:"
+          ls -lah "$CM_EXPORT_DIR"
+
+    artifacts:
+      - $CM_EXPORT_DIR/**
+      - build/app/outputs/flutter-apk/*.apk
