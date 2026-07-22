@@ -1,0 +1,31 @@
+ANTU POS V2 - MODULE 25
+=======================
+Mục tiêu: rà và sửa các lỗi nghiệp vụ có thể làm sai tồn kho, doanh thu và lợi nhuận.
+
+Đã sửa:
+1. Bán hàng / hóa đơn
+   - Tạo hóa đơn trong một transaction an toàn.
+   - Kiểm tra đủ tồn kho trước khi lưu hóa đơn.
+   - Nếu thiếu tồn hoặc lỗi giữa chừng: rollback, không trừ kho nửa chừng.
+   - Tính giá vốn theo số lượng quy đổi thực tế: quantity * stock_ratio * cost_price.
+   - Lưu stock_ratio vào sale_items để phục vụ kiểm tra và hoàn tồn.
+
+2. Tồn kho
+   - Bán theo đơn vị phụ/thùng/lốc sẽ trừ đúng tồn theo tỷ lệ quy đổi.
+   - Khi xóa hóa đơn theo khoảng ngày, phần mềm hoàn tồn kho trước rồi mới xóa hóa đơn.
+
+3. Nhập hàng
+   - Tạo phiếu nhập trong một transaction an toàn.
+   - Kiểm tra sản phẩm tồn tại, số lượng nhập > 0, giá nhập không âm.
+   - Nếu lỗi: rollback toàn bộ phiếu nhập.
+
+4. Xóa phiếu nhập
+   - Kiểm tra tồn kho hiện tại trước khi trừ lại lượng đã nhập.
+   - Nếu tồn hiện tại nhỏ hơn số cần trừ: không cho xóa để tránh tồn âm.
+
+5. Nhật ký
+   - Ghi nhật ký tạo hóa đơn, nhập hàng, xóa hóa đơn, xóa phiếu nhập.
+
+Ghi chú:
+- Module 25 không thay đổi nơi lưu database. Dữ liệu vẫn nằm trong %LOCALAPPDATA%\AN TU POS\data.
+- Khi nâng cấp từ bản cũ, init_db sẽ tự thêm cột stock_ratio cho sale_items nếu chưa có.

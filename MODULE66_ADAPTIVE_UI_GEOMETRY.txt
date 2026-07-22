@@ -1,0 +1,7 @@
+MODULE 66 - ADAPTIVE UI GEOMETRY
+
+- Tự áp dụng lại kích thước bảng và nút sau khi trang hiển thị.
+- Debounce khi thay đổi kích thước cửa sổ để tránh giật/treo giao diện.
+- Bổ sung kích thước tối thiểu theo nội dung cho Sửa, Xóa, Reset điểm, Trả nợ, Lịch sử, Khôi phục cài đặt gốc, Nhập/Xuất Excel.
+- Tăng chiều cao nút tối thiểu lên 38px để viền và chữ không bị cắt ở Windows DPI 125%-150%.
+- Không thay đổi dữ liệu hoặc logic nghiệp vụ.

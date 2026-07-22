@@ -1,0 +1,25 @@
+MODULE 29 - SỬA HEADER VÀ MÀN HÌNH CÀI ĐẶT
+
+Mục tiêu:
+- Bỏ ô tìm kiếm tổng ở thanh trên cùng vì chưa có chức năng thực tế.
+- Sửa màn hình Cài đặt bị sát dòng, đè dòng hoặc khó đọc khi màn hình thấp/scale Windows cao.
+
+Đã sửa:
+1. ui/widgets/topbar.py
+   - Bỏ QLineEdit tìm kiếm "Tìm sản phẩm, hóa đơn, khách hàng...".
+   - Giữ lại tiêu đề trang, đồng hồ, nút thông báo và Admin.
+   - Header gọn hơn và không gây hiểu nhầm cho người dùng.
+
+2. ui/pages/settings_page.py
+   - Bọc màn hình Cài đặt bằng QScrollArea để cuộn được khi nội dung dài.
+   - Đổi bố cục từ 2 cột ngang sang bố cục dọc, tránh bị nén chiều cao.
+   - Tăng chiều cao QLineEdit/QComboBox/QPushButton.
+   - Tăng khoảng cách giữa nhãn và ô nhập.
+   - Cho các dòng mô tả tự xuống dòng.
+   - Tăng chiều cao bảng danh sách backup.
+
+3. Đồng bộ version lên 2.0.30.
+
+Ghi chú:
+- Module này không thay đổi database, nghiệp vụ bán hàng, backup, update hay license.
+- Dữ liệu thật trong AppData vẫn giữ nguyên khi cài/update.

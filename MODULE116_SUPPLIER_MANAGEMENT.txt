@@ -1,0 +1,8 @@
+AN TU POS Module116 - Quản lý nhà cung cấp nâng cao
+- Mã nhà cung cấp tự động, người liên hệ, email và mã số thuế.
+- Đánh giá 1-5 sao và hạn thanh toán theo ngày.
+- Hồ sơ nhà cung cấp có lịch sử nhập hàng, công nợ và thanh toán.
+- Tự xác định công nợ đang mở và nợ quá hạn.
+- Lọc nhà cung cấp theo công nợ, đánh giá và thời gian chưa nhập hàng.
+- Xuất danh sách nhà cung cấp ra Excel.
+- Không xóa nhà cung cấp đã có phiếu nhập hoặc công nợ.

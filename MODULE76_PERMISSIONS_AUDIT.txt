@@ -1,0 +1,7 @@
+AN TU POS MODULE 76 - PERMISSIONS & AUDIT TRAIL
+Version 2.0.76
+
+- Khóa hành động nhạy cảm tại tầng service, không chỉ ẩn nút.
+- Admin: toàn quyền. Sales: bán hàng, khách hàng, thu nợ khách, sổ quỹ cơ bản. Warehouse: hàng hóa, nhập hàng, xem kho.
+- Chỉ Admin: điều chỉnh tồn, chốt kiểm kê, trả nợ NCC, hoàn tiền, xóa hóa đơn/phiếu nhập, hủy thu chi, xem/dọn audit.
+- activity_logs lưu user, role, category, entity, before/after và trạng thái.

@@ -1,0 +1,25 @@
+MODULE 54 - LAYOUT REVIEW FIX
+Version 2.0.54
+
+Rà soát và sửa tiếp các màn còn lại sau Module 53:
+- Hóa đơn:
+  + Sửa lỗi tiềm ẩn InvoiceDetailDialog dùng self.COLUMNS không tồn tại.
+  + Cân cột mã hóa đơn, thời gian, tiền, lợi nhuận, thanh toán, thao tác.
+  + Hàng 60px để nút Chi tiết/In lại không bị che.
+- Công nợ:
+  + Cột ngày tạo và thao tác cố định.
+  + Nút Trả nợ/Lịch sử 78x38, căn giữa.
+  + Hàng 60px.
+- Chốt ca:
+  + Bỏ ResizeToContents hàng loạt.
+  + Cố định các cột ngày/tiền/trạng thái để bảng thẳng hàng.
+- Lịch sử nhập:
+  + Cân mã phiếu, thời gian, tổng tiền.
+  + Bỏ emoji ở nút hành động để giao diện chuyên nghiệp hơn.
+- Báo cáo:
+  + Không dùng ResizeToContents toàn bộ nữa.
+  + Cột tên/khách/gợi ý stretch, cột số/ngày/tiền fixed hợp lý.
+- Cài đặt:
+  + Bảng backup cân lại cột thời gian, dung lượng, trạng thái và đường dẫn.
+- Thêm tools/ui_geometry_check.py để phát hiện sớm row/cột bất thường.
+- Không thay đổi database.

@@ -1,0 +1,10 @@
+AN TU POS PROFESSIONAL V2
+Phien ban: 2.3.0
+Module: 96 - Release Hardening
+
+Noi dung chinh:
+- Khoa version thu vien build.
+- Build sach, khong dung lai artifact cu.
+- Dong bo version installer va update manifest.
+- Them cong kiem tra phat hanh cuoi cung.
+- Tiep tuc bao ve database, license, machine ID va backup trong AppData.

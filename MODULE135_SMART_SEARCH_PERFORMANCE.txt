@@ -1,0 +1,7 @@
+AN TU POS - MODULE 135 - SMART SEARCH & PERFORMANCE
+
+- Tìm không dấu cho sản phẩm, khách hàng, nhà cung cấp và hóa đơn.
+- Ưu tiên SKU/mã vạch chính xác, hỗ trợ bảng product_barcodes.
+- Chuẩn hóa dùng chung qua core/search_utils.py và SQLite normalize_vi().
+- Migration 021 bổ sung index tra cứu.
+- Có benchmark 12.000 sản phẩm tại tools/smart_search_performance_test.py.

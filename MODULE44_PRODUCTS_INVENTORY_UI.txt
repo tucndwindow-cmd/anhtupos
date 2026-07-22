@@ -1,0 +1,10 @@
+MODULE 44 - MODERN PRODUCTS & INVENTORY UI
+Version 2.0.44
+
+Đã nâng cấp giao diện:
+- Màn Sản phẩm: style hiện đại hơn, bảng rõ hơn, card thống kê đẹp hơn.
+- Màn Kho hàng: style hiện đại hơn, bảng tồn kho dễ đọc hơn, nút thao tác đồng bộ.
+- Chuẩn hóa input, button, table, header, selection theo design system Module 42.
+- Tăng chiều cao dòng bảng, ẩn vertical header, bật alternating row colors.
+- Giữ nguyên logic thêm/sửa/xóa sản phẩm, điều chỉnh tồn, tồn tối thiểu và xuất Excel.
+- Không thay đổi database.

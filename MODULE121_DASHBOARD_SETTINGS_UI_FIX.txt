@@ -1,0 +1,7 @@
+AN TU POS Module121 - Dashboard & Settings UI Fix
+- Sửa chữ mờ ở nút mở trang tải bản cập nhật.
+- Sửa chữ mờ ở nút mở Facebook hỗ trợ.
+- Điều chỉnh biểu đồ tròn tự co giãn theo kích thước khung.
+- Giảm chiều cao Dashboard để không che khuất cột bên phải.
+- Cố định chiều cao dòng hoạt động gần đây, giảm còn 5 dòng để không đè chữ.
+- Không thay đổi nghiệp vụ, database hoặc cơ chế bộ cài.

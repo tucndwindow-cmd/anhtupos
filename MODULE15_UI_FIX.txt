@@ -1,0 +1,6 @@
+ANTU POS V2 MODULE 15 - RESPONSIVE UI FIX
+- Sidebar 220px, tăng tương phản chữ/logo/menu.
+- Topbar 62px, ô tìm kiếm co giãn an toàn.
+- Dashboard thu gọn KPI/panel và biểu đồ để không tràn màn hình.
+- Sales panel thanh toán co về 360-430px, giảm chiều cao ghi chú/nút.
+- Cửa sổ tối ưu từ 1024x640, mặc định 1366x768 và vẫn showMaximized.

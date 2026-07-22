@@ -1,0 +1,13 @@
+MODULE 35 - BÁO CÁO NÂNG CAO
+Version 2.0.35
+
+Đã thêm các báo cáo:
+- Sản phẩm bán chạy theo khoảng ngày.
+- Hàng sắp hết theo tồn kho <= tồn tối thiểu.
+- Hàng tồn lâu / chưa bán trong kỳ nhưng vẫn còn tồn.
+- Doanh thu theo khách hàng.
+- Doanh thu theo hình thức thanh toán.
+- Danh sách sản phẩm bổ sung trạng thái đang bán/ngừng bán.
+- Xuất Excel hỗ trợ các báo cáo mới.
+- Tự tính tổng dòng, số lượng, doanh thu, lợi nhuận và giá trị tồn.
+- Không thay đổi dữ liệu bán hàng cũ.

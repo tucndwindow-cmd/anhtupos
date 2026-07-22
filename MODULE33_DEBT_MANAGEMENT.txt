@@ -1,0 +1,10 @@
+MODULE 33 - QUẢN LÝ CÔNG NỢ
+Version 2.0.33
+
+- Thêm màn hình Công nợ trên sidebar.
+- Theo dõi khách hàng nợ và nợ nhà cung cấp bằng 2 tab riêng.
+- Tạo khoản công nợ, số đã trả ban đầu và số còn nợ.
+- Ghi nhận thanh toán từng phần bằng tiền mặt/chuyển khoản.
+- Không cho trả vượt số nợ còn lại.
+- Xem lịch sử thanh toán từng khoản.
+- Migration 005 chỉ tạo bảng mới, không xóa dữ liệu cũ.

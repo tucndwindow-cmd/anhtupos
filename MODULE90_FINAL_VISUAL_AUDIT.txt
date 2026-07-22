@@ -1,0 +1,9 @@
+AN TU POS MODULE 90 - FINAL VISUAL AUDIT
+Version: 2.1.6
+
+Đã đóng băng thay đổi giao diện lớn và thêm kiểm tra hồi quy giao diện.
+Đã sửa chữ sidebar 10px lên 11px để tăng khả năng đọc.
+Bảo vệ menu Cài đặt: căn trái đồng nhất và chỉ mục đang chọn có nền xanh.
+Không thay đổi database hoặc logic nghiệp vụ.
+
+Kiểm tra tự động không thay thế kiểm tra trực quan trên Windows 100%, 125%, 150%.

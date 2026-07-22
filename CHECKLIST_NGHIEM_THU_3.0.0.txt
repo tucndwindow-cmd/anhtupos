@@ -1,0 +1,12 @@
+CHECKLIST NGHIỆM THU AN TU POS 3.0.0
+[ ] Đăng nhập và phân quyền
+[ ] Quét mã chính và mã phụ
+[ ] Bán tiền mặt/chuyển khoản/đa phương thức
+[ ] CRM, tích điểm và trả hàng
+[ ] Nhập hàng và công nợ NCC
+[ ] Kiểm kê và nhật ký kho
+[ ] Dashboard, BI và báo cáo
+[ ] S1a-HKD/S2a-HKD
+[ ] Backup/Restore
+[ ] Cài mới/nâng cấp/gỡ cài đặt giữ AppData
+[ ] release\ANTU_POS_Setup_v3.0.0.exe tồn tại

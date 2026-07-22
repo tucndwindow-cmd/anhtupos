@@ -1,0 +1,19 @@
+MODULE 41 - SỬA HỘP NHÂN VIÊN VÀ PANEL NHẬP HÀNG
+Version 2.0.41
+
+Đã sửa:
+- Hộp thoại Tài khoản nhân viên:
+  + Thêm tiêu đề rõ ràng.
+  + Label, ô nhập, combobox rõ chữ hơn.
+  + Nút Lưu/Hủy không còn trắng mờ.
+  + Ép style trực tiếp vào QPushButton trong QDialogButtonBox.
+
+- Panel Nhập hàng:
+  + Bỏ layout kéo ngang sơ sài.
+  + Chuyển thành khung nhập đẹp hơn.
+  + Hiển thị sản phẩm đã chọn rõ hơn: tên, SKU, tồn kho, đơn vị.
+  + Tách nhãn Số lượng/Giá nhập thành 2 dòng dễ nhìn.
+  + Cố định chiều rộng ô số lượng và giá nhập.
+  + Nút Thêm vào phiếu rõ màu hơn.
+
+- Không thay đổi database, không mất dữ liệu bán hàng.

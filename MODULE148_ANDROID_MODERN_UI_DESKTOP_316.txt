@@ -1,0 +1,10 @@
+MODULE 148 - ANTU POS MOBILE MODERN UI + DESKTOP 3.1.6 ALIGNMENT
+
+- Lam moi toan bo giao dien Flutter Material 3.
+- Dashboard, ban hang, gio hang, hoa don, cai dat hien dai va responsive.
+- Quet QR ket noi mot cham, khong can nhap IP/port.
+- Dong bo API voi ANTU POS Desktop Module147 v3.1.6.
+- Desktop tu khoi dong Mobile API sau khi dang nhap thanh cong.
+- Them cong cu XEM_QR_KET_NOI_DIEN_THOAI.bat.
+- Mobile API version 3.1.6.
+- Mobile app version 3.1.6+31601.

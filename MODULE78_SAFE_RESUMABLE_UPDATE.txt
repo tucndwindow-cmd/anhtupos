@@ -1,0 +1,13 @@
+AN TU POS - MODULE 78
+Version 2.0.78
+
+SAFE RESUMABLE AUTO UPDATE
+
+- Tải HTTP hỗ trợ tiếp tục bằng Range và file .part.
+- File tải dở không bao giờ được coi là gói cập nhật hoàn chỉnh.
+- Xác minh SHA256, version, ZIP integrity và đường dẫn an toàn trước khi cài.
+- Ghi update_state.json theo từng giai đoạn để chẩn đoán update treo.
+- Backup file chương trình trước khi ghi đè; rollback tự động nếu cài lỗi.
+- Không sao chép/ghi đè database, license, logs, backups hoặc AppData.
+- Sau khi migrations chạy thành công, app ghi xác nhận startup_confirmed.
+- Chỉ giữ số bản backup chương trình gần nhất theo update_config.json.

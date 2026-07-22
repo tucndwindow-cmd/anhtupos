@@ -1,0 +1,9 @@
+AN TU POS Module115 - CRM & Khách hàng thân thiết
+- Mã khách hàng tự động, email, ngày sinh, địa chỉ và ghi chú.
+- Hạng Đồng/Bạc/Vàng/Bạch kim/Kim cương theo tổng doanh thu.
+- Tích 1 điểm cho mỗi 100.000 đồng doanh thu.
+- Hoàn điểm tương ứng khi khách trả hàng.
+- Hồ sơ khách hàng có lịch sử hóa đơn, lợi nhuận, công nợ và lịch sử điểm.
+- Lọc khách theo hạng và khách lâu chưa quay lại 30/60/90 ngày.
+- Xuất danh sách khách hàng ra Excel.
+- Không làm mất dữ liệu khách hàng hiện có.

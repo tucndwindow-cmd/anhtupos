@@ -1,0 +1,10 @@
+ANTU POS MODULE 152 - ANDROID OFFLINE SYNC
+Version Desktop: 3.1.6 (giu nguyen)
+Android build: 31652
+
+- Cache Dashboard, san pham va hoa don tren dien thoai.
+- Tim kiem va quet ma tu cache khi mat Wi-Fi.
+- Luu don hang ngoai tuyen va tu dong gui lai khi ket noi.
+- client_request_id chong tao trung hoa don khi gui lai.
+- Khong thay doi database, license, updater hoac PySide6 Desktop.
+- GitHub Actions va Codemagic tiep tuc build APK nhu Module151.

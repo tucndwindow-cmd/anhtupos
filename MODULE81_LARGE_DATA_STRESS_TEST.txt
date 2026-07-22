@@ -1,0 +1,22 @@
+AN TU POS - MODULE 81: LARGE DATA STRESS TEST
+Version 2.0.81
+
+Mục tiêu
+- Kiểm thử phần mềm với 10.000 sản phẩm, 20.000 hóa đơn và 60.000 dòng chi tiết.
+- Phát hiện hồi quy về tốc độ, phân trang, truy vấn báo cáo và toàn vẹn database.
+- Không sử dụng database thật: toàn bộ dữ liệu kiểm thử được tạo trong thư mục tạm.
+
+Nội dung
+- tools/large_data_stress_test.py tạo dữ liệu tải lớn theo lô bằng transaction.
+- Đo thời gian mở trang sản phẩm, tra SKU, tổng hợp tồn kho, lấy hóa đơn gần nhất và báo cáo doanh thu.
+- Chạy PRAGMA integrity_check và foreign_key_check sau khi tạo dữ liệu.
+- Migration 013 chỉ thêm index phục vụ dữ liệu lớn; không xóa hoặc thay đổi bản ghi hiện có.
+- RC1 Full System Audit tự động chạy bài kiểm thử này trước khi cho phép phát hành.
+
+Chạy thủ công
+python tools\large_data_stress_test.py
+
+Có thể đổi quy mô bằng biến môi trường:
+set ANTU_STRESS_PRODUCTS=20000
+set ANTU_STRESS_SALES=50000
+python tools\large_data_stress_test.py

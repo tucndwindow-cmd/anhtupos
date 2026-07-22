@@ -1,0 +1,16 @@
+AN TU POS PROFESSIONAL V2 - HƯỚNG DẪN NHANH
+
+1. Đăng nhập và đổi mật khẩu quản trị ngay lần sử dụng đầu tiên.
+2. Vào Cài đặt để nhập thông tin cửa hàng, máy in và thư mục sao lưu.
+3. Vào Sản phẩm để thêm mới hoặc Nhập Excel từ KiotViet/phần mềm khác.
+4. Vào Bán hàng, quét mã vạch hoặc tìm sản phẩm rồi thanh toán.
+5. Sao lưu dữ liệu định kỳ trong Cài đặt > Sao lưu và khôi phục.
+
+DỮ LIỆU AN TOÀN
+- Dữ liệu thật nằm tại %LOCALAPPDATA%\AN TU POS\data.
+- Nâng cấp hoặc gỡ phần mềm không tự xóa dữ liệu này.
+- Hãy tạo bản sao lưu trước khi đổi máy hoặc cài lại Windows.
+
+HỖ TRỢ KỸ THUẬT
+- Vào Cài đặt > Hỗ trợ kỹ thuật để kiểm tra hệ thống và xuất báo cáo JSON.
+- Không gửi mật khẩu hoặc mã kích hoạt qua kênh không tin cậy.

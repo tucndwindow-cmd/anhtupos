@@ -1,0 +1,14 @@
+AN TU POS MODULE100 - COMMERCIAL RELEASE CANDIDATE 2.3.0
+
+Mục tiêu:
+- Chốt bản ứng viên phát hành thương mại.
+- Kiểm tra database mẫu sạch và không chứa dữ liệu thử.
+- Chặn license, machine ID, log riêng của máy phát triển lọt vào bộ cài.
+- Chạy kiểm thử nghiệp vụ bán hàng, tồn kho, đối soát tài chính, phân quyền,
+  in hóa đơn, backup/restore, icon thương hiệu và bảo vệ dữ liệu installer.
+
+Quy trình:
+1. Chạy build_installer.bat
+2. Chạy verify_release.bat
+3. Chạy tools\windows_installer_rc_test.ps1 bằng PowerShell Administrator trên máy test.
+4. Dùng thử thực tế tối thiểu 3 ngày trước khi phát hành rộng rãi.

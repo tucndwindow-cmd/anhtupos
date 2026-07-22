@@ -1,0 +1,31 @@
+MODULE 151 - COMMERCIAL STABILIZATION + GITHUB/CODEMAGIC
+Version Desktop: 3.1.6 (giu nguyen)
+Version Android: 3.1.6+31651
+
+MUC TIEU
+- Giu nguyen PySide6, SQLite, license, updater va du lieu Desktop.
+- Sua canh bao stylesheet LoginDialog do dong Python bi chen nham vao QSS.
+- Giu hotfix app_data_dir cho Mobile API.
+- Dong connection SQLite sau khi tinh revision dong bo.
+- Bo sung GitHub Actions build APK.
+- Bo sung codemagic.yaml build APK.
+- Tu tao Android platform tren may build neu source chua co thu muc android.
+
+CHAY DESKTOP
+  py main.py
+
+GITHUB
+1. Tai toan bo noi dung thu muc ANTU_POS_V3_Module151 len repository.
+2. Vao Actions > Build ANTU POS Android APK > Run workflow.
+3. Tai artifact ANTU_POS_Android_v3.1.6_build31651.
+
+CODEMAGIC
+1. Ket noi repository GitHub voi Codemagic.
+2. Chon configuration file codemagic.yaml.
+3. Start new build, workflow antu-pos-android.
+4. Tai app-release.apk trong Artifacts.
+
+LUU Y
+- Repository phai chua mobile_app/pubspec.yaml.
+- codemagic.yaml dat tai thu muc goc repository.
+- Khong can cai Flutter tren may Windows cua nguoi dung.

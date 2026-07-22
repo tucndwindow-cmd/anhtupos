@@ -1,0 +1,18 @@
+MODULE 61 - DIAGNOSTICS & SAFE RECOVERY
+Version 2.0.61
+
+Đã thêm:
+- core/system_diagnostics.py.
+- Kiểm tra toàn vẹn database khi khởi động.
+- Phát hiện pending update và update thất bại gần nhất.
+- Tự tạo báo cáo kỹ thuật khi phát hiện vấn đề.
+- Không tự động xóa, reset hoặc khôi phục database.
+- Cài đặt > Hỗ trợ kỹ thuật:
+  + Kiểm tra hệ thống.
+  + Xuất báo cáo kỹ thuật JSON.
+  + Mở thư mục log/dữ liệu.
+  + Mở thư mục backup.
+- Báo cáo gồm version, môi trường, database, backup, update, dung lượng ổ đĩa và đường dẫn log.
+- Báo cáo không chứa mật khẩu.
+- Thêm diagnostics_smoke_test.py và diagnostics_safety_check.py.
+- Không thay đổi schema hoặc dữ liệu nghiệp vụ.

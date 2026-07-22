@@ -1,0 +1,25 @@
+AN TU POS MODULE 80 - RC1 FULL SYSTEM AUDIT
+Version 2.0.80
+
+Mục tiêu
+- Chuyển sản phẩm sang giai đoạn Release Candidate 1.
+- Không bổ sung chức năng nghiệp vụ lớn.
+- Rà soát hồi quy, tính toàn vẹn database và độ an toàn phát hành.
+
+Bộ kiểm tra RC1
+- Compile toàn bộ mã nguồn Python.
+- SQLite PRAGMA integrity_check.
+- SQLite PRAGMA foreign_key_check.
+- Release/version metadata.
+- Business smoke test.
+- Permissions & audit smoke test.
+- Performance & paging smoke test.
+- Update safety, update smoke và resumable update.
+- Diagnostics safety và diagnostics smoke.
+- Installer release check.
+- Final acceptance check.
+
+Cách chạy trên Windows
+1. Chạy run_full_checks.bat.
+2. Chỉ build release/installer khi hiện RC1 FULL SYSTEM AUDIT PASS.
+3. Nếu có lỗi, không phát hành và gửi toàn bộ cửa sổ lỗi cho kỹ thuật.

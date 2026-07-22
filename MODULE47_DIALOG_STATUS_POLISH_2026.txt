@@ -1,0 +1,18 @@
+MODULE 47 - DIALOG & STATUS POLISH 2026
+Version 2.0.47
+
+Nâng cấp chi tiết giao diện:
+- Hộp thoại/dialog được làm hiện đại hơn: input, combobox, spinbox, button, focus state.
+- Nút trong QDialogButtonBox rõ hơn, không còn nguy cơ chữ mờ.
+- QMessageBox được style lại để chữ/nút rõ và đồng bộ.
+- Thêm component dùng chung:
+  + StatusChip
+  + EmptyState
+- Tô màu trạng thái:
+  + Sản phẩm đang bán/ngừng bán
+  + Hàng sắp hết
+  + Trạng thái tồn kho
+  + Hình thức thanh toán trong hóa đơn
+- Dọn lỗi sót chuỗi apply_dialog_readability trong stylesheet cũ.
+- Không thêm chức năng mới.
+- Không thay đổi database.

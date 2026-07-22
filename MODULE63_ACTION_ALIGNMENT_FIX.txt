@@ -1,0 +1,1 @@
+Module 63: căn giữa cụm nút thao tác trong ô bảng; tăng chiều cao hàng/cột thao tác; làm rõ nút Reset điểm.

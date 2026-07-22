@@ -1,0 +1,34 @@
+MODULE 18 - DATA SAFE UPDATE BASE
+
+Đã bổ sung nền tảng cập nhật an toàn:
+
+1. Database thật không dùng trực tiếp trong thư mục cài đặt nữa.
+   Đường dẫn mới:
+   %LOCALAPPDATA%\AN TU POS\data\antu_pos.db
+
+2. Khi chạy lần đầu, phần mềm tự tìm dữ liệu theo thứ tự:
+   - AppData\AN TU POS\data\antu_pos.db
+   - AppData\AN TU POS\antu_pos.db của bản cũ
+   - antu_pos.db đi kèm thư mục chương trình
+   - nếu chưa có, tự tạo database mới
+
+3. License và machine.id được tách sang:
+   %LOCALAPPDATA%\AN TU POS\license\
+
+4. Backup được tách sang:
+   %LOCALAPPDATA%\AN TU POS\backups\
+
+5. Đã thêm core/paths.py để quản lý toàn bộ đường dẫn dữ liệu.
+
+Ý nghĩa:
+- Sau này cập nhật phần mềm chỉ thay file chương trình.
+- Không cần gỡ bản cũ.
+- Không ghi đè database thật.
+- Không mất hóa đơn, sản phẩm, tồn kho, khách hàng, nhà cung cấp.
+
+Module 19 đề xuất:
+- Database migration versioning.
+- Tự thêm cột/bảng mới khi nâng cấp mà không mất dữ liệu cũ.
+
+Module 20 đề xuất:
+- Auto updater: kiểm tra version.json, tải gói update, backup DB, thay file chương trình, mở lại app.

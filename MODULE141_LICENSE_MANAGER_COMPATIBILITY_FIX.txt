@@ -1,0 +1,19 @@
+MODULE 141 - LICENSE MANAGER COMPATIBILITY FIX
+Version: 3.1.0
+
+Nguyên nhân lỗi:
+- License Manager 3.1.0 tạo key ANTU1 ký RSA-PSS/SHA256.
+- ANTU POS 3.1.0 trước đó chỉ xác minh key ANTU2 dùng HMAC.
+- Màn hình kích hoạt còn tự đổi toàn bộ key thành chữ hoa, làm hỏng chữ ký Base64 RSA.
+
+Đã sửa:
+- ANTU POS xác minh ANTU1 bằng public_key.pem.
+- Giữ hỗ trợ ANTU2 và key vĩnh viễn cũ.
+- Không chuyển key nhập vào thành chữ hoa.
+- Kiểm tra Machine ID, product, plan, ngày bắt đầu và ngày hết hạn.
+- Chỉ public_key.pem được đưa vào ứng dụng; private_key.pem vẫn chỉ nằm trong License Manager của chủ phần mềm.
+
+Kiểm thử:
+- Key 1 năm ký bằng private_key.pem thực tế: PASS.
+- Kích hoạt và kiểm tra lại sau khi lưu trạng thái: PASS.
+- Key bị đổi chữ hoa: bị từ chối đúng thiết kế.

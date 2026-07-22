@@ -1,0 +1,10 @@
+AN TU POS - MODULE 100 / VERSION 2.3.0
+BACKUP & RESTORE HARDENING
+
+1. Mỗi backup mới có metadata JSON chứa SHA256, dung lượng, lý do, thời gian và thống kê dữ liệu.
+2. Restore từ file có metadata sẽ bắt buộc kiểm tra SHA256 trước khi thay database.
+3. Restore dùng file tạm + os.replace để thay thế atomic.
+4. Luôn tạo backup before_restore trước khi phục hồi dữ liệu hiện tại.
+5. Hậu kiểm integrity và checksum sau thay thế; nếu lỗi sẽ tự rollback dữ liệu cũ.
+6. Retention tách theo nhóm auto/manual/before_restore/before_update/before_migration.
+7. Thêm tools/backup_restore_hardening_check.py vào verify_release.bat.

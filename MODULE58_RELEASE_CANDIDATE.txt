@@ -1,0 +1,15 @@
+MODULE 58 - RELEASE CANDIDATE THƯƠNG MẠI
+Version 2.0.58
+
+Đã hoàn thiện:
+- Thêm final_acceptance_check.py.
+- Preflight nay kiểm tra thêm final acceptance.
+- Release check kiểm tra đủ các tool kiểm thử.
+- Thêm NGHIEM_THU_BAN_THUONG_MAI_MODULE58.txt.
+- Thêm BAN_GIAO_MODULE58.txt.
+- Cập nhật hướng dẫn build Module 58.
+- Đồng bộ version 2.0.58.
+- Không thay đổi database/logic nghiệp vụ.
+
+Trạng thái:
+- Bản ứng viên để chạy run_full_checks.bat, build_release.bat và build_installer.bat trên Windows.

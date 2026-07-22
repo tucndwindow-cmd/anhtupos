@@ -1,0 +1,8 @@
+MODULE 67 - UNIFIED COMMERCIAL DESIGN SYSTEM
+
+- Đồng bộ màu chủ đạo, màu chữ, nền, viền và trạng thái tương tác.
+- Chuẩn hóa typography cho tiêu đề trang, tiêu đề khu vực, mô tả và nội dung.
+- Chuẩn hóa nút theo vai trò hành động: chính, phụ, nguy hiểm, cảnh báo, vô hiệu hóa.
+- Chuẩn hóa bảng, biểu mẫu, card, tab, scrollbar, dialog và message box.
+- Tăng khả năng đọc trên Windows 100%-150% DPI.
+- Không thay đổi database hoặc logic nghiệp vụ.

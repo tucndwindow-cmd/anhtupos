@@ -1,0 +1,10 @@
+AN TU POS Module114 - Báo cáo quản trị nâng cao
+- Lợi nhuận theo sản phẩm.
+- Lợi nhuận theo danh mục.
+- Doanh thu theo khung giờ.
+- Doanh thu theo tháng.
+- Giá trị tồn kho theo danh mục.
+- Biên lợi nhuận và giá trị đơn trung bình.
+- Biểu đồ xu hướng doanh thu theo kỳ.
+- Xuất Excel theo đúng bộ lọc.
+- Giữ nguyên các báo cáo cũ và nghiệp vụ bán hàng.

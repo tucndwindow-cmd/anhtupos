@@ -1,0 +1,14 @@
+MODULE 48 - RUNTIME & TABLE FIX
+Version 2.0.48
+
+Đã sửa theo ảnh thực tế:
+- Bảng Nhà cung cấp không còn ép đều tất cả cột.
+- Cột Thao tác cố định 176px.
+- Nút Sửa/Xóa cố định 72x38, có padding trong cell.
+- Chiều cao hàng Nhà cung cấp 56px để nút/chữ không bị cắt.
+- Tăng chiều cao hàng các bảng dữ liệu có nút thao tác lên 54px.
+- Dọn QSS cursor không được Qt stylesheet hỗ trợ.
+- Chặn open_page bị gọi lồng/re-entry.
+- Khi mở trang lỗi, ghi đúng page vào log và không làm sập toàn ứng dụng.
+- Hộp lỗi hệ thống nay hiển thị Exception type + chi tiết lỗi ngắn.
+- Không thay đổi database.

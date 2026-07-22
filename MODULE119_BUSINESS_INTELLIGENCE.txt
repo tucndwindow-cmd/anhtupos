@@ -1,0 +1,7 @@
+AN TU POS Module119 - Business Intelligence
+- KPI kỳ hiện tại và so sánh kỳ trước.
+- Xu hướng doanh thu/lợi nhuận và dự báo 14 ngày.
+- Phân tích ABC sản phẩm theo tỷ trọng doanh thu.
+- Phân khúc khách hàng theo tần suất, doanh thu và thời gian chưa quay lại.
+- Cảnh báo giảm doanh thu, giảm lợi nhuận, biên thấp, tồn kho và công nợ.
+- Xuất dữ liệu ABC ra Excel.

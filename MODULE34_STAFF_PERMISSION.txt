@@ -1,0 +1,17 @@
+MODULE 34 - PHÂN QUYỀN NHÂN VIÊN
+Version 2.0.34
+
+Đã thêm:
+- Màn hình đăng nhập khi mở phần mềm.
+- Tài khoản mặc định lần đầu: admin / admin123.
+- Mã hóa mật khẩu bằng SHA-256; tương thích mật khẩu cũ dạng plaintext.
+- Màn hình Nhân viên để thêm/sửa/xóa tài khoản.
+- 3 vai trò:
+  1. Admin / Chủ cửa hàng: toàn quyền.
+  2. Nhân viên bán hàng: Bán hàng, Hóa đơn, Khách hàng, Công nợ, Nhật ký.
+  3. Nhân viên kho: Sản phẩm, Kho hàng, Nhập hàng, Lịch sử nhập, Nhà cung cấp, Nhật ký.
+- Sidebar chỉ hiển thị chức năng được phép theo vai trò.
+- Chỉ Admin được mở Báo cáo, Cài đặt, Nhân viên.
+- Chỉ Admin được xóa hóa đơn và xóa phiếu nhập.
+- Lợi nhuận trong Hóa đơn bị ẩn nếu tài khoản không có quyền xem lợi nhuận.
+- Migration 006 an toàn, không xóa dữ liệu cũ.

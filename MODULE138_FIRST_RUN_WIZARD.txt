@@ -1,0 +1,9 @@
+ANTU POS V3 - MODULE 138
+FIRST RUN WIZARD PROFESSIONAL
+
+- Wizard chỉ xuất hiện với database mẫu chưa thiết lập.
+- Database người dùng cũ được migration đánh dấu đã thiết lập để không bị làm phiền.
+- Thiết lập cửa hàng, máy in 58/80mm, sao lưu và tài khoản quản trị.
+- Mật khẩu quản trị được băm PBKDF2, không lưu dạng rõ.
+- Toàn bộ thiết lập và tài khoản admin được lưu trong một transaction.
+- Hủy wizard sẽ đóng ứng dụng an toàn, không ghi cấu hình dở dang.

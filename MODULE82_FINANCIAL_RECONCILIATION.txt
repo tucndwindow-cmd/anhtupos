@@ -1,0 +1,23 @@
+AN TU POS - MODULE 82: FINANCIAL & INVENTORY RECONCILIATION
+Version 2.0.83
+
+Mục tiêu
+- Đối soát một chuỗi nghiệp vụ xuyên suốt thay vì chỉ kiểm tra từng chức năng riêng lẻ.
+- Phát hiện sai lệch giữa hóa đơn, trả hàng, tồn kho, giá vốn, lợi nhuận, công nợ, sổ quỹ và chốt ca.
+
+Cải tiến
+1. services/reconciliation_service.py
+   - invoice_reconciliation(): tính doanh thu, giá vốn và lợi nhuận ròng của từng hóa đơn sau trả hàng.
+   - system_financial_snapshot(): tổng hợp tài chính, công nợ, sổ quỹ và tồn kho theo chế độ chỉ đọc.
+2. tools/financial_reconciliation_test.py
+   - Tạo database tạm, không chạm dữ liệu thật.
+   - Kiểm tra bán tiền mặt, trả hàng, bán nợ/trả trước, thu nợ, nhập hàng, nợ NCC, trả NCC và chốt ca.
+3. Sửa công thức ca
+   - Hóa đơn partially_returned/returned vẫn được tính doanh số gốc; khoản hoàn tiền được trừ qua Sổ quỹ.
+   - Khoản trả trước của hóa đơn ghi nợ được tính vào tiền mặt của ca theo giới hạn paid_amount.
+
+Kịch bản chuẩn
+- Tồn đầu 100; bán 5; trả 2; bán nợ 3; nhập 10 => tồn cuối 104.
+- Doanh thu gộp 160.000; hoàn 40.000 => doanh thu ròng 120.000.
+- Giá vốn ròng 60.000; lợi nhuận ròng 60.000.
+- Tiền dự kiến cuối ca 180.000; chênh lệch 0.

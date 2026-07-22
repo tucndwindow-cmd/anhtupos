@@ -1,0 +1,7 @@
+AN TU POS Module124 - ComboBox Arrow & Text Fix
+- Hiển thị mũi tên xuống rõ ràng cho toàn bộ ô lựa chọn.
+- Tăng vùng bên phải để mũi tên không bị mất.
+- Tự tính chiều rộng tối thiểu theo nội dung để chữ không bị cắt.
+- Xử lý riêng ComboBox trong bảng và ComboBox có thể nhập/chọn.
+- Thêm tooltip khi nội dung dài.
+- Không thay đổi nghiệp vụ hoặc database.

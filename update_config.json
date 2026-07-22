@@ -1,0 +1,11 @@
+{
+  "enabled": false,
+  "manifest_url": "",
+  "manifest_urls": [],
+  "channel": "stable",
+  "check_on_start": true,
+  "timeout_seconds": 15,
+  "resume_download": true,
+  "keep_program_backups": 3,
+  "require_https": true
+}

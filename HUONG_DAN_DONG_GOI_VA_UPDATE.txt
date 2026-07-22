@@ -1,0 +1,55 @@
+ANTU POS - HUONG DAN DONG GOI MODULE 38
+=======================================
+
+1) Chay thu bang Python
+-----------------------
+py main.py
+
+2) Dong goi thanh EXE
+---------------------
+Chay file:
+    build_release.bat
+
+Sau khi thanh cong, file chay nam o:
+    dist\AN TU POS\AN TU POS.exe
+
+3) Tao bo cai Windows
+---------------------
+Cai Inno Setup 6 tren Windows, sau do chay:
+    build_installer.bat
+
+Bo cai se nam trong thu muc:
+    release\ANTU_POS_Setup_Module38_v2.0.38.exe
+
+4) Du lieu ban hang co bi mat khi cai/update khong?
+---------------------------------------------------
+Khong. Module 38 giu du lieu that tai:
+    %LOCALAPPDATA%\AN TU POS\data\antu_pos.db
+
+License nam tai:
+    %LOCALAPPDATA%\AN TU POS\license\
+
+Backup nam tai:
+    %LOCALAPPDATA%\AN TU POS\backups\
+
+Thu muc cai dat chi chua file chuong trinh. Cai lai/update khong ghi de du lieu that.
+
+5) Cach tao goi update cho ban sau
+----------------------------------
+Sau khi sua Module 38+, dong zip thu muc chuong trinh moi, vi du:
+    ANTU_POS_V2_Module24_Update.zip
+
+Upload file zip nay len Google Drive/hosting/server rieng de co link tai truc tiep.
+Sau do tao manifest:
+    py tools\make_update_manifest.py --version 2.0.24 --package release\ANTU_POS_V2_Module24_Update.zip --url "LINK_TAI_TRUC_TIEP_FILE_ZIP" --notes "Sua loi|Them tinh nang"
+
+Upload file release\update_manifest.json len mot link co dinh.
+Mo update_config.json trong thu muc chuong trinh va dien:
+    "enabled": true,
+    "manifest_url": "LINK_CO_DINH_DEN_update_manifest.json"
+
+Tu do ve sau, khi co ban moi, chi can thay file update_manifest.json tren link do.
+
+6) Luu y ve link update
+-----------------------
+Link package_url phai la link tai truc tiep file .zip. Neu dung Google Drive, can chuyen sang link direct download hoac dung hosting/server rieng de on dinh hon.

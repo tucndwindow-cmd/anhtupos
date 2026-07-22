@@ -1,0 +1,25 @@
+AN TU POS MODULE 86 - WINDOWS INSTALLER RELEASE CANDIDATE
+=========================================================
+
+Mục tiêu
+- Kiểm thử bộ cài Windows trước khi phát hành thương mại.
+- Xác nhận cài mới, nâng cấp tại chỗ và gỡ cài đặt không làm mất dữ liệu.
+- Xác nhận shortcut, version, thư mục chương trình và thư mục dữ liệu đúng thiết kế.
+
+Điểm an toàn
+- Dữ liệu đặt tại %LOCALAPPDATA%\AN TU POS, tách khỏi Program Files.
+- Installer không chứa lệnh xóa thư mục dữ liệu khi uninstall.
+- AppId dùng GUID hợp lệ và giữ ổn định để Inno Setup nhận diện bản nâng cấp.
+- Bộ cài từ chối tiếp tục khi phần mềm đang chạy hoặc ổ hệ thống còn dưới 500 MB.
+- Gỡ phần mềm giữ nguyên database, backup, log và giấy phép.
+
+Kiểm thử trên Windows thật
+1. Build bằng build_installer.bat trên Windows có Python, PyInstaller và Inno Setup 6.
+2. Mở PowerShell bằng quyền Administrator.
+3. Chạy:
+   powershell -ExecutionPolicy Bypass -File tools\windows_installer_rc_test.ps1 -Installer release\ANTU_POS_Setup_Module86_v2.0.86.exe
+4. Kiểm tra log trong release\installer_rc_test.
+5. Thực hiện thêm một vòng thủ công với máy in nhiệt và dữ liệu thật đã sao lưu.
+
+Lưu ý
+Môi trường Linux dùng để chuẩn bị mã nguồn không thể chạy Inno Setup hoặc xác nhận giao diện UAC thực tế. Bộ script RC được cung cấp để chạy trên máy Windows trước khi phát hành.

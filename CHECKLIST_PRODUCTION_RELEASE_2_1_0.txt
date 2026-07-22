@@ -1,0 +1,18 @@
+CHECKLIST AN TU POS PRODUCTION RELEASE 2.1.6
+
+[ ] run_full_checks.bat PASS
+[ ] Database integrity và foreign key PASS
+[ ] Financial reconciliation PASS
+[ ] Large data stress PASS
+[ ] Permissions/Audit PASS
+[ ] Update safety, resumable update và rollback PASS
+[ ] Receipt 58 mm/80 mm đã in thử trên máy thật
+[ ] Installer cài mới PASS
+[ ] Installer nâng cấp đè PASS và dữ liệu còn nguyên
+[ ] Gỡ cài đặt không xóa dữ liệu
+[ ] Shortcut Desktop/Start Menu hoạt động
+[ ] Version 2.1.6 hiển thị đúng trong ứng dụng và Registry
+[ ] SHA256 installer/update package đã lưu
+[ ] latest.json trên HTTPS kiểm tra thành công
+[ ] Backup mã nguồn và artifact phát hành
+[ ] Người phụ trách ký duyệt phát hành

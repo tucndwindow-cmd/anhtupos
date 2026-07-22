@@ -1,0 +1,7 @@
+AN TU POS Module111 - Khóa kỳ kế toán có hiệu lực toàn hệ thống
+- Chặn xóa hóa đơn trong kỳ đã khóa.
+- Chặn trả hàng/hoàn tiền cho hóa đơn thuộc kỳ đã khóa.
+- Chặn xóa phiếu nhập và hoàn tồn kho thuộc kỳ đã khóa.
+- Chặn thêm/xóa điều chỉnh sổ trong kỳ đã khóa.
+- Ghi nhật ký khóa và mở khóa kỳ.
+- Muốn thay đổi phải mở khóa tại Sổ kế toán HKD.

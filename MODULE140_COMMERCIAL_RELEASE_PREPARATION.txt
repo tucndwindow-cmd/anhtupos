@@ -1,0 +1,22 @@
+MODULE 140 - COMMERCIAL RELEASE PREPARATION
+===========================================
+Version: 3.1.0
+Module: Module140
+
+MUC TIEU
+- Dong bo toan bo metadata phat hanh len V3.1.0.
+- Chuan hoa ten goi update, manifest va installer.
+- Giu nguyen database, license, machine ID va du lieu AppData khi nang cap.
+- Cung cap cong kiem tra release de ngan sai version truoc khi build.
+
+DA THUC HIEN
+- version.json: 3.1.0 / Module140.
+- update_manifest_sample.json: stable 3.1.0.
+- build_release.bat: ANTU_POS_Professional_v3.1.0_Update.zip.
+- build_installer.bat va build_final_release.bat: ANTU_POS_Setup_v3.1.0.exe.
+- installer/ANTU_POS_Setup.iss: AppVersion, OutputBaseFilename va VersionInfoVersion 3.1.0.
+- Dong bo cac release check va Windows RC test voi 3.1.0.
+
+LUU Y
+- Source nay da san sang de build tren Windows co Python, PySide6, PyInstaller va Inno Setup.
+- Can chay build_final_release.bat tren may Windows de tao file setup EXE thuc te.

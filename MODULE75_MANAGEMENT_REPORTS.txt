@@ -1,0 +1,9 @@
+MODULE 75 - MANAGEMENT REPORTS
+Version 2.0.75
+
+- Doanh thu theo nhân viên/ca bán.
+- Tổng hợp công nợ khách hàng và nhà cung cấp.
+- Dòng tiền thu, chi và dòng tiền ròng theo ngày.
+- Trả hàng và hoàn tiền theo kỳ.
+- Các báo cáo mới dùng chung bộ lọc thời gian, bảng thương mại và xuất Excel.
+- Không xóa hay chuyển đổi dữ liệu cũ.

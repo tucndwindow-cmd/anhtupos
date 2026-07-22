@@ -1,0 +1,26 @@
+ANTU POS V2 - RÀ SOÁT CHỨC NĂNG SO VỚI V1
+
+Module 14 đã bổ sung lại chức năng còn thiếu quan trọng:
+- In hóa đơn sau khi thanh toán ở trang Bán hàng.
+- In lại hóa đơn ở trang Hóa đơn.
+- Dùng chung services/print_service.py cho cả Bán hàng và Hóa đơn.
+- Giữ mẫu in nhiệt theo cơ chế V1: Pillow + win32print + win32ui + máy in mặc định Windows.
+- Lấy thông tin cửa hàng từ Cài đặt: tên cửa hàng, địa chỉ, SĐT, chân hóa đơn.
+
+Các nhóm chức năng V1 đã được chuyển sang V2 qua các module trước:
+1. Bán hàng: tìm sản phẩm, barcode, chọn khách quen, giỏ hàng, đổi đơn vị, sửa số lượng, thanh toán, tạo hóa đơn, trừ tồn kho.
+2. Sản phẩm: danh sách, tìm kiếm, thêm, sửa, xóa, tồn kho, giá vốn, giá bán.
+3. Hóa đơn: lọc theo ngày, tìm kiếm, xem chi tiết, xóa theo khoảng, xuất Excel chi tiết.
+4. Khách hàng: danh sách, tìm kiếm, thêm, sửa, xóa, reset điểm, thống kê.
+5. Nhà cung cấp: danh sách, thêm, sửa, xóa, thống kê phiếu nhập.
+6. Nhập hàng: tạo phiếu nhập, cập nhật tồn kho, lịch sử nhập, xem chi tiết, xóa phiếu và hoàn kho.
+7. Báo cáo: hóa đơn chi tiết, doanh thu theo ngày, danh sách sản phẩm, xuất Excel.
+8. Cài đặt: thông tin cửa hàng, mật khẩu, backup, khôi phục dữ liệu, khôi phục gốc.
+9. Kho hàng: tìm kiếm, lọc hàng sắp hết, điều chỉnh tồn, xuất Excel tồn kho.
+10. Nhật ký: xem, tìm kiếm, xuất, xóa log.
+11. License: màn hình kích hoạt, lưu key AppData, Machine ID cố định.
+
+Ghi chú kiểm thử:
+- Để in hóa đơn trên Windows cần cài: py -m pip install pillow pywin32
+- Máy in nhiệt cần được đặt làm máy in mặc định trong Windows.
+- Nếu không có máy in, hóa đơn vẫn lưu bình thường; chỉ báo lỗi khi bấm in.

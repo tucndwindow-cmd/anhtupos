@@ -1,0 +1,8 @@
+MODULE 65 - RESPONSIVE ACTION CELLS
+
+- Bổ sung build_action_cell dùng chung để căn giữa cụm nút trong ô bảng.
+- Giữ khoảng đệm trên/dưới an toàn, tránh cắt viền ở Windows DPI 125%-150%.
+- Chuẩn hóa Khách hàng: Sửa / Reset điểm / Xóa.
+- Chuẩn hóa Nhà cung cấp: Sửa / Xóa.
+- Chuẩn hóa Công nợ: Trả nợ / Lịch sử với độ tương phản cao.
+- Không thay đổi dữ liệu và logic nghiệp vụ.

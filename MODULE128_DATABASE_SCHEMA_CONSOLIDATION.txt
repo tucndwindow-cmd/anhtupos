@@ -1,0 +1,34 @@
+ANTU POS V3 - MODULE 128: DATABASE SCHEMA CONSOLIDATION
+
+Mục tiêu
+- Không để service/UI tự tạo bảng, cột hoặc index trong lúc người dùng thao tác.
+- Tập trung thay đổi cấu trúc database vào core/migrations.py.
+- Giữ tương thích và backfill dữ liệu từ database cũ.
+
+Migration mới
+- 014: Thanh toán nhiều phương thức.
+- 015: CRM và điểm khách hàng.
+- 016: Nhà cung cấp nâng cao và hạn công nợ.
+- 017: Nhiều mã vạch và nhóm biến động kho.
+- 018: Cột bảo mật bắt đổi mật khẩu.
+- 019: Hồ sơ, điều chỉnh và khóa kỳ sổ HKD.
+
+Service đã loại bỏ DDL động
+- services/sales_service.py
+- services/customer_service.py
+- services/supplier_service.py
+- services/inventory_service.py
+- services/auth_service.py
+- services/hkd_accounting_service.py
+
+Kiểm thử
+- Compile toàn bộ mã Python.
+- Business smoke test.
+- Update smoke test.
+- Backup/restore hardening check.
+- Data layout migration check.
+- Schema consolidation check trên database cũ tối thiểu.
+
+Lưu ý
+- Chưa thay đổi số phiên bản phát hành và chưa build installer mới.
+- Đây là source thử nghiệm tiếp nối Module 127.

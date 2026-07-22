@@ -1,0 +1,13 @@
+MODULE 36 - IN TEM MÃ VẠCH / QR
+Version 2.0.36
+
+- Thêm màn hình In tem mã vạch trên sidebar.
+- Tìm sản phẩm theo tên / SKU / mã vạch.
+- Nhập số lượng tem riêng cho từng sản phẩm.
+- Tự tạo mã nội bộ cho sản phẩm chưa có barcode.
+- Hỗ trợ Code 128 và QR.
+- Xuất PDF tem A4, chọn 2 / 3 / 4 cột.
+- In qua máy in mặc định Windows.
+- Hiển thị tên sản phẩm, SKU, mã và giá bán trên tem.
+- Nhân viên kho và Admin được dùng chức năng in tem.
+- Không xóa hoặc thay đổi dữ liệu bán hàng cũ.

@@ -1,0 +1,10 @@
+ANTU POS - MODULE 134: DASHBOARD PRO
+
+- KPI doanh thu, lợi nhuận, hóa đơn, giá trị đơn trung bình, số lượng bán và công nợ.
+- Biểu đồ doanh thu chuyển nhanh giữa 7 ngày và 30 ngày.
+- Tỷ trọng phương thức thanh toán 7 ngày.
+- Top 6 sản phẩm trong 30 ngày.
+- Cảnh báo tồn kho thấp và công nợ đang mở.
+- Hoạt động gần đây từ audit log.
+- Tự động làm mới mỗi 30 giây và thao tác nhanh tới các phân hệ.
+- Truy vấn chỉ đọc; không thay đổi schema hoặc nghiệp vụ.

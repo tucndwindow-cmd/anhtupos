@@ -1,0 +1,52 @@
+CHECKLIST UI THƯƠNG MẠI 2026 - MODULE 56
+=========================================
+
+Khi chạy trên Windows, kiểm tra lần lượt các màn:
+
+1) Tổng quan
+[ ] Card số liệu không bị cắt chữ
+[ ] Biểu đồ và panel không tràn màn hình
+
+2) Bán hàng
+[ ] Giỏ hàng: cột ĐVT / SL / Đơn giá / Tiền / Xóa thẳng hàng
+[ ] SpinBox số lượng không bị kéo quá rộng
+[ ] Nút Thanh toán rõ, không bị che
+
+3) Sản phẩm
+[ ] Bảng không bị che chữ
+[ ] Các cột giá/tồn/trạng thái không quá rộng hoặc quá hẹp
+[ ] Form thêm/sửa sản phẩm không còn icon lệch font
+
+4) Hóa đơn
+[ ] Cột Thao tác vừa đủ Chi tiết/In lại
+[ ] Mở chi tiết hóa đơn không lỗi
+[ ] Nút in/xuất Excel rõ chữ
+
+5) Kho hàng
+[ ] Cột tồn, giá trị, trạng thái thẳng hàng
+[ ] Nút Điều chỉnh tồn/Tồn tối thiểu rõ chữ
+
+6) In tem mã vạch
+[ ] Cột Số tem không kéo dài bất thường
+[ ] SpinBox số tem nằm gọn trong cột
+
+7) Nhập hàng
+[ ] Cụm Số lượng/Giá nhập/Thêm vào phiếu thẳng hàng
+[ ] Bảng sản phẩm và bảng phiếu nhập không bị cắt chữ
+
+8) Khách hàng / Nhà cung cấp / Nhân viên
+[ ] Cột Thao tác đủ rộng
+[ ] Nút Sửa/Xóa/Reset điểm không bị che
+[ ] Hàng bảng không quá thấp
+
+9) Công nợ / Chốt ca / Lịch sử nhập / Báo cáo
+[ ] Cột ngày/tiền/thao tác thẳng hàng
+[ ] Không có dòng bị cắt nút
+
+10) Cài đặt
+[ ] Bảng backup không bị đường dẫn làm phá layout
+[ ] Các tab bên trái rõ, không bị icon lệch font
+
+Ghi chú:
+- Module 56 đã bỏ icon/emoji trong nút, placeholder và tiêu đề form để tránh lỗi font Windows.
+- Nếu thấy màn nào vẫn lệch, chụp đúng màn đó gửi lại để chỉnh tiếp.

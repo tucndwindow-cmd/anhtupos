@@ -1,0 +1,10 @@
+AN TU POS - MODULE 136
+CRASH RECOVERY & SESSION RESTORE
+
+1. Ghi dấu phiên chạy để nhận biết lần đóng bất thường.
+2. Tự lưu giỏ hàng chưa thanh toán vào AppData/data/sales_draft.json.
+3. Ghi file bằng atomic replace, debounce 350 ms.
+4. Khôi phục dựa trên dữ liệu sản phẩm/tồn kho hiện tại.
+5. Bỏ qua sản phẩm đã xóa hoặc hết tồn; không tự tạo hóa đơn.
+6. Xóa draft sau thanh toán, xóa giỏ hoặc giữ đơn.
+7. Không thay đổi database và không ảnh hưởng license/update.

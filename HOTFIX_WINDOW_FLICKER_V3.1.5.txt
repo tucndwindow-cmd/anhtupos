@@ -1,0 +1,10 @@
+AN TU POS V3.1.5 - WINDOW FLICKER HOTFIX
+
+Fixed:
+- Replaced two sequential native QInputDialog windows in Quick Add Customer.
+- Added one stable custom PySide6 dialog for customer name and phone.
+- Prevents repeated repaint/flicker on Windows DPI scaling and global stylesheet.
+- Improves validation and avoids opening a second dialog.
+
+Changed file:
+- ui/pages/sales_page.py

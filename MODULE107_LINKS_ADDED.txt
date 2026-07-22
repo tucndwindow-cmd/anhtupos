@@ -1,0 +1,4 @@
+AN TU POS v2.3.0 - Links added
+Update download page: https://drive.google.com/drive/u/4/folders/1W2yfRNcUnrnAlNg0ksiKGb80_o4sLYuw
+Facebook support: https://www.facebook.com/profile.php?id=100016915698305
+Google Drive is opened as a manual download page; it is not used as an automatic-update manifest.

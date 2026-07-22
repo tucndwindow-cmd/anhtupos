@@ -1,0 +1,26 @@
+ANTU POS V2 - MODULE 27
+
+Mục tiêu:
+- Tăng độ ổn định khi chạy thực tế trên Windows.
+- Khi lỗi phát sinh, phần mềm ghi log rõ ràng để dễ sửa ở module tiếp theo.
+
+Đã thêm:
+1. core/error_handler.py
+   - Ghi log runtime vào %LOCALAPPDATA%\AN TU POS\logs\antu_pos_runtime.log
+   - Bắt lỗi chưa xử lý và hiện thông báo vị trí file log.
+   - Ghi startup_snapshot.txt gồm thông tin Python/Windows, thư mục cài, AppData và database.
+
+2. tools/env_check.py
+   - Kiểm tra thư viện cần thiết.
+   - Kiểm tra quyền ghi thư mục dữ liệu, backup, log.
+   - Kiểm tra database SQLite mở được và chạy integrity_check.
+
+3. Trang Cài đặt
+   - Thêm mục Hỗ trợ kỹ thuật.
+   - Nút mở thư mục log/dữ liệu.
+   - Nút kiểm tra môi trường ngay trong phần mềm.
+
+Lưu ý:
+- Module 27 không thay đổi cấu trúc dữ liệu bán hàng.
+- Database thật vẫn nằm trong %LOCALAPPDATA%\AN TU POS\data\antu_pos.db.
+- Cài lại/update vẫn không ghi đè dữ liệu thật.

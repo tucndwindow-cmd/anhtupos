@@ -1,0 +1,10 @@
+AN TU POS PROFESSIONAL 3.0.0 ENTERPRISE
+
+1. Giải nén dự án vào đường dẫn ngắn, ví dụ E:\ANTU_POS_V3.
+2. Chạy final_release_check.bat.
+3. Khi PASS, chạy build_final_release.bat.
+4. Chỉ phát hành release\ANTU_POS_Setup_v3.0.0.exe.
+
+Trước khi giao khách: cài thử trên Windows sạch, bán hàng, trả hàng,
+nhập hàng, kiểm kê, xuất báo cáo/S1a/S2a, backup/restore và xác nhận
+gỡ/cài lại vẫn giữ dữ liệu AppData.

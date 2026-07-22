@@ -1,0 +1,35 @@
+MODULE 26 - RELEASE 1.0 ỔN ĐỊNH
+================================
+
+Mục tiêu:
+- Chốt một mốc release ổn định để chuẩn bị cài dùng thật trên máy bán hàng.
+- Không viết lại phần bán hàng/kho đã ổn ở Module 25.
+- Chuẩn hóa version, build, bộ cài, manifest update và checklist kiểm thử.
+
+Đã làm:
+1. Nâng version lên 2.0.27 / Release 1.0.
+2. Đồng bộ version trong:
+   - version.json
+   - installer/ANTU_POS_Setup.iss
+   - build_release.bat
+   - update_manifest_sample.json
+3. Bổ sung tools/release_check.py để kiểm tra trước khi build:
+   - Kiểm tra file quan trọng có đủ không.
+   - Kiểm tra version đồng bộ.
+   - Kiểm tra update_config.json.
+   - Kiểm tra integrity database mẫu nếu có.
+   - Compile toàn bộ mã nguồn Python.
+4. build_release.bat tự chạy release_check trước khi đóng EXE.
+5. build_release.bat tạo thêm ZIP update trong thư mục release.
+6. build_installer.bat dùng Inno Setup để tạo bộ cài Release 1.0.
+7. Giữ nguyên nguyên tắc an toàn dữ liệu:
+   - Chương trình cài trong Program Files hoặc thư mục app.
+   - Dữ liệu thật nằm tại %LOCALAPPDATA%\AN TU POS\data\antu_pos.db.
+   - License nằm tại %LOCALAPPDATA%\AN TU POS\license.
+   - Backup nằm tại %LOCALAPPDATA%\AN TU POS\backups.
+   - Cài lại/cập nhật không ghi đè dữ liệu bán hàng thật.
+
+Ghi chú:
+- File antu_pos.db trong thư mục chương trình chỉ là database mẫu cho lần chạy đầu.
+- Khi máy đã có dữ liệu trong AppData, phần mềm sẽ ưu tiên dùng dữ liệu AppData.
+- Trước khi cài cho khách hoặc dùng chính thức, nên chạy tools\release_check.py và test luồng bán hàng thực tế.

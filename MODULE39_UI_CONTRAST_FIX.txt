@@ -1,0 +1,9 @@
+MODULE 39 - SỬA ĐỘ TƯƠNG PHẢN CHỮ
+Version 2.0.39
+
+- Sửa chữ mờ tại hộp thoại Mở ca bán hàng.
+- Sửa đồng thời hộp thoại Đóng ca bán hàng.
+- Label dùng màu #0F172A và font đậm.
+- Ô nhập dùng chữ #0F172A, viền #94A3B8.
+- Placeholder dùng #64748B.
+- Không thay đổi database hoặc dữ liệu bán hàng.

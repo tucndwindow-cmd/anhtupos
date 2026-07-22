@@ -1,0 +1,33 @@
+MODULE 22 - AUTO UPDATE AN TOÀN
+
+Đã hoàn thiện:
+1. Cập nhật version lên 2.0.22.
+2. Nâng cấp core/updater.py:
+   - Kiểm tra update qua update_config.json + manifest_url.
+   - Hỗ trợ channel stable.
+   - Hỗ trợ link HTTP/HTTPS, file local và file:// để test.
+   - Tải gói update vào %LOCALAPPDATA%/AN TU POS/update.
+   - Kiểm tra SHA256 nếu manifest có khai báo.
+   - Backup database trước khi cập nhật.
+   - Backup file chương trình trước khi ghi đè.
+   - Không ghi đè antu_pos.db, license.key, machine.id, data, backup, update, logs, license.
+   - Ghi log vào %LOCALAPPDATA%/AN TU POS/logs/updater.log.
+3. Nâng cấp updater_runner.py:
+   - Đợi app cũ thoát rồi mới ghi đè file.
+   - Cài update rồi mở lại app.
+   - Ưu tiên mở AN TU POS.exe / ANTU POS.exe / main.exe, nếu chưa đóng gói thì mở main.py.
+4. Nâng cấp giao diện:
+   - Trang Cài đặt có khu vực "Cập nhật phần mềm".
+   - Có nút "Kiểm tra cập nhật ngay".
+5. Giữ nguyên nguyên tắc an toàn dữ liệu từ Module 18:
+   - Dữ liệu bán hàng thật nằm trong AppData.
+   - Cài lại/cập nhật chương trình không làm mất database cũ.
+
+Cách dùng khi có bản mới:
+1. Đóng gói bản mới thành zip, ví dụ ANTU_POS_V2_Module23.zip.
+2. Upload zip đó lên host cố định.
+3. Tạo/update file manifest JSON theo update_manifest_sample.json.
+4. Trong update_config.json của bản đang dùng:
+   - enabled = true
+   - manifest_url = link tới manifest JSON
+5. Mở AN TU POS hoặc vào Cài đặt > Kiểm tra cập nhật ngay.

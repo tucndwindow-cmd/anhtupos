@@ -1,0 +1,16 @@
+MODULE 24 - BACKUP / RESTORE AN TOÀN
+
+Đã bổ sung:
+1. core/backup_manager.py quản lý backup tập trung.
+2. Kiểm tra PRAGMA integrity_check cho file backup trước khi khôi phục.
+3. Kiểm tra các bảng bắt buộc: products, sales, sale_items, settings.
+4. Tạo metadata .json đi kèm mỗi backup.
+5. Khôi phục backup bằng quy trình an toàn: kiểm tra file nguồn -> backup dữ liệu hiện tại -> copy sang file tạm -> kiểm tra file tạm -> thay thế database.
+6. Tự backup khi mở phần mềm nếu đến chu kỳ đã chọn.
+7. Dọn backup cũ, giữ 30 bản mới nhất.
+8. Trang Cài đặt hiển thị trạng thái hợp lệ/lỗi của backup và cho phép xuất backup ra nơi khác.
+
+Lưu ý:
+- Dữ liệu chính vẫn nằm tại %LOCALAPPDATA%\AN TU POS\data\antu_pos.db.
+- Backup nằm tại %LOCALAPPDATA%\AN TU POS\backups.
+- Update và cài lại chương trình không xóa database, license, backup, logs.

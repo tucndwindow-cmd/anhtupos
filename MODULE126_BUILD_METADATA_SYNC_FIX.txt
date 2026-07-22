@@ -1,0 +1,7 @@
+AN TU POS Module126 - Build Metadata Synchronization Fix
+- Đồng bộ version.json và update_manifest_sample.json lên 3.1.0.
+- Đồng bộ build_release.bat, build_installer.bat và Inno Setup.
+- Sửa build_final_release.bat vẫn còn kiểm tra file v3.0.0.
+- Sửa Final Enterprise Release Gate không còn khóa cứng Module120/v3.0.0.
+- Đồng bộ các script release/installer validation theo phiên bản hiện tại.
+- Không thay đổi nghiệp vụ hoặc giao diện phần mềm.

@@ -1,0 +1,30 @@
+MODULE 53 - TABLE GEOMETRY FIX
+Version 2.0.53
+
+Sửa trực tiếp theo 5 ảnh người dùng gửi:
+- Nhân viên:
+  + ID cố định 72px.
+  + Cột thao tác 190px.
+  + Hàng 60px, nút 72x38 và căn giữa.
+- Nhà cung cấp:
+  + SĐT 150px, ngày tạo 180px, thao tác 190px.
+  + Hàng 60px.
+  + Dọn setFixedSize trùng.
+- Khách hàng:
+  + Sửa nguyên nhân cột thao tác 176px nhưng chứa 3 nút.
+  + Tăng cột thao tác lên 286px.
+  + Sửa/Reset điểm/Xóa đều có kích thước cố định.
+- Nhập hàng:
+  + Cân panel chọn sản phẩm.
+  + Số lượng 150x48, giá nhập 190x48.
+  + Nút thêm phiếu 190x48.
+  + Label và input thẳng hàng.
+- In tem:
+  + Bỏ ResizeToContents ở cột QSpinBox.
+  + Cố định cột Số tem 150px.
+  + SpinBox số tem không còn kéo dài toàn bảng.
+- Sửa nguyên nhân gốc:
+  + normalize_page_tables trước đây ép mọi bảng về 52px.
+  + Nay giữ chiều cao riêng của từng màn nếu lớn hơn chuẩn.
+- Cân padding table và spinbox.
+- Không thay đổi database hoặc logic nghiệp vụ.

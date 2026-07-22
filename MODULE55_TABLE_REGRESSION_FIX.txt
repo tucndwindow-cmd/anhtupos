@@ -1,0 +1,11 @@
+MODULE 55 - TABLE REGRESSION FIX
+Version 2.0.55
+
+- Sửa nguyên nhân hệ thống ui_polish tự ép cột cuối của mọi bảng thành Stretch.
+- Giữ nguyên geometry riêng do từng page thiết lập.
+- Bán hàng: giỏ hàng dùng cột cố định cho ĐVT/SL/Đơn giá/Tiền/Xóa; hàng 58px.
+- Sản phẩm: tên stretch, các cột số/trạng thái fixed.
+- Kho hàng: tên stretch, cột tồn/giá trị/trạng thái fixed.
+- Bỏ emoji ở các nút hành động chính của Sản phẩm/Kho để chữ ổn định trên Windows.
+- Thêm tools/ui_table_regression_check.py.
+- Không thay đổi database và nghiệp vụ.

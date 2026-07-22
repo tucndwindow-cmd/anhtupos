@@ -1,0 +1,16 @@
+MODULE 132 - PREMIUM UI/UX FOUNDATION
+Version branch: 3.1.0 source testing
+
+Implemented:
+- Non-blocking Toast notifications: success, info, warning, error.
+- Central ToastManager anchored to MainWindow and responsive during resize.
+- Consistent premium confirmation dialog helper.
+- Loading overlay and busy_overlay context manager for long operations.
+- Shared theme styles for all new feedback components.
+- MainWindow now uses toast feedback for refresh, permission, update and page-open errors.
+- Added UI feedback smoke test.
+
+Safety:
+- No database schema or business logic changes.
+- Existing QMessageBox calls in page-specific workflows remain compatible.
+- New helpers are optional and can be adopted incrementally.

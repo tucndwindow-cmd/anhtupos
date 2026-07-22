@@ -1,0 +1,10 @@
+AN TU POS Module113 - Dashboard Pro 2026
+- 6 thẻ KPI: doanh thu, lợi nhuận, hóa đơn, giá trị đơn trung bình,
+  sản phẩm bán ra và công nợ.
+- So sánh doanh thu/lợi nhuận/hóa đơn/đơn trung bình với hôm qua.
+- Biểu đồ đường/vùng doanh thu 7 ngày.
+- Biểu đồ donut tỷ trọng phương thức thanh toán.
+- Top sản phẩm 30 ngày, cảnh báo kho/công nợ, hoạt động gần đây.
+- Nút thao tác nhanh sang các trang chính.
+- Tự động làm mới mỗi 30 giây.
+- Chỉ đọc dữ liệu, không thay đổi nghiệp vụ bán hàng.

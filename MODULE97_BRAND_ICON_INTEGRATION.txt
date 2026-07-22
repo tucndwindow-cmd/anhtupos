@@ -1,0 +1,7 @@
+AN TU POS - MODULE 100 / VERSION 2.3.0
+
+- Tich hop icon thuong hieu AN TU POS moi vao file EXE, cua so, taskbar, Desktop, Start Menu, installer va uninstaller.
+- Tao ICO da kich thuoc 16/20/24/32/40/48/64/128/256 px de Windows hien thi ro o moi che do.
+- Them Windows AppUserModelID de taskbar khong dung icon trang/mac dinh.
+- Them brand_icon_check.py vao cong kiem tra phat hanh.
+- Du lieu nguoi dung van nam tai %LOCALAPPDATA%\AN TU POS va khong bi ghi de khi nang cap.

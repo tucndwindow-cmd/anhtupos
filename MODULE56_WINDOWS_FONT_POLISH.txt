@@ -1,0 +1,13 @@
+MODULE 56 - WINDOWS FONT POLISH
+Version 2.0.56
+
+Nâng cấp:
+- Bỏ emoji/icon trong các nút, tiêu đề form và placeholder để tránh lệch font trên Windows.
+- Giữ giao diện chuyên nghiệp hơn, giống phần mềm thương mại.
+- Thêm tools/ui_text_geometry_check.py:
+  + Kiểm tra emoji/icon còn sót trong QPushButton, QLabel, placeholder, setWindowTitle.
+  + Kiểm tra nút nhỏ 72x36 còn sót.
+  + Kiểm tra bảng có widget nhưng row thấp.
+- Cập nhật release_check kiểm tra tool mới.
+- Thêm CHECKLIST_UI_THUONG_MAI_2026.txt để test bằng mắt từng màn.
+- Không thay đổi database hoặc logic nghiệp vụ.

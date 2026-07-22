@@ -1,0 +1,20 @@
+AN TU POS - MODULE 100 / VERSION 2.3.0
+RELEASE HARDENING
+
+Muc tieu:
+- Build lap lai cho ket qua on dinh bang bo thu vien da khoa version.
+- Khong tai su dung dist/build cu khi tao installer moi.
+- Dong bo version giua EXE, installer, manifest va cac bai test.
+- Them verify_release.bat de kiem tra artifact cuoi cung bang mot lenh.
+
+Quy trinh de nghi:
+1. Chay build_installer.bat.
+2. Chay verify_release.bat.
+3. Chay PowerShell Administrator:
+   powershell -ExecutionPolicy Bypass -File ".\tools\windows_installer_rc_test.ps1" -Installer ".\release\ANTU_POS_Setup_v2.3.0.exe"
+4. Chi phat hanh khi ca hai dong PASS cuoi cung xuat hien.
+
+Du lieu nguoi dung van nam tai:
+%LOCALAPPDATA%\AN TU POS
+
+Khong sao chep database vao Program Files va khong xoa AppData khi go cai.

@@ -1,0 +1,8 @@
+AN TU POS MODULE98 - ACCOUNT SECURITY HARDENING - v2.3.0
+
+1. Mật khẩu mới được lưu bằng PBKDF2-SHA256, salt ngẫu nhiên và 260.000 vòng lặp.
+2. Mật khẩu SHA256/plaintext của bản cũ vẫn đăng nhập được và được tự nâng cấp an toàn.
+3. Tài khoản admin mặc định phải đổi mật khẩu trước khi vào màn hình chính.
+4. Mật khẩu không còn được điền sẵn tại cửa sổ đăng nhập.
+5. Mật khẩu tạo mới/đổi mới phải có ít nhất 8 ký tự và không được quá dễ đoán.
+6. verify_release.bat chạy thêm tools/auth_security_check.py.

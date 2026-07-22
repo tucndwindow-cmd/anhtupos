@@ -1,0 +1,10 @@
+AN TU POS - MODULE 73
+Version 2.0.73
+
+HOÀN THIỆN QUẢN LÝ KHO VÀ KIỂM KÊ
+- Kiểm kê tồn thực tế theo danh sách sản phẩm đang lọc.
+- Chỉ cập nhật các sản phẩm có chênh lệch và luôn hỏi xác nhận.
+- Lưu phiếu kiểm kê, số lượng hệ thống, thực tế và chênh lệch.
+- Lưu lịch sử biến động kho cho điều chỉnh trực tiếp, tăng/giảm và kiểm kê.
+- Có thể xem lịch sử của một sản phẩm hoặc toàn bộ kho.
+- Mọi cập nhật nhiều sản phẩm dùng transaction; lỗi sẽ rollback toàn bộ.

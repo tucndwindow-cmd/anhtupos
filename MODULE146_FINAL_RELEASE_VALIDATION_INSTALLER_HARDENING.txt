@@ -1,0 +1,10 @@
+MODULE 146 - FINAL RELEASE VALIDATION & INSTALLER HARDENING
+Version 3.1.5
+
+- Cổng kiểm tra phát hành cuối cho metadata, installer, PyInstaller và database mẫu.
+- Quét private key và vật liệu bí mật trước khi đóng gói khách hàng.
+- Xác nhận bộ cài nâng cấp tại chỗ, giữ dữ liệu trong LocalAppData.
+- Tiêu đề ứng dụng lấy phiên bản động từ version.json.
+- Checklist nghiệm thu bắt buộc trên Windows thật trước khi bán đại trà.
+
+Lưu ý: PASS trong môi trường mã nguồn không thay thế kiểm thử bộ cài trên Windows thật.

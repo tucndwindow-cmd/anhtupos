@@ -1,0 +1,81 @@
+ANTU POS - HUONG DAN DONG GOI BAN CAI DUNG THAT MODULE 38
+=============================================================
+
+MUC TIEU
+--------
+Module 38 la ban chuan bi de dong EXE va bo cai Windows dung that.
+Du lieu ban hang that KHONG nam trong thu muc cai dat, ma nam tai:
+
+    %LOCALAPPDATA%\AN TU POS\data\antu_pos.db
+
+Thu muc backup:
+
+    %LOCALAPPDATA%\AN TU POS\backups
+
+Thu muc log:
+
+    %LOCALAPPDATA%\AN TU POS\logs
+
+TAI KHOAN MAC DINH
+------------------
+Lan dau dang nhap:
+
+    Ten dang nhap: admin
+    Mat khau:      admin123
+
+Sau khi cai xong, nen vao:
+    Nhan vien -> Sua tai khoan admin -> doi mat khau
+
+CAC BUOC DONG GOI
+-----------------
+1) Giai nen source Module 38.
+2) Mo Command Prompt tai thu muc source.
+3) Chay:
+
+    build_release.bat
+
+Ket qua neu thanh cong:
+    dist\AN TU POS\AN TU POS.exe
+    release\ANTU_POS_V2_Module38_v2.0.38.zip
+
+4) Cai Inno Setup 6 neu chua co.
+5) Chay:
+
+    build_installer.bat
+
+Ket qua:
+    release\ANTU_POS_Setup_Module38_v2.0.38.exe
+
+KIEM TRA TREN MAY BAN HANG
+--------------------------
+1) Cai bo cai .exe.
+2) Mo AN TU POS tu Desktop.
+3) Dang nhap admin / admin123.
+4) Tao 1 san pham test.
+5) Mo ca ban hang.
+6) Ban thu 1 hoa don tien mat.
+7) In lai hoa don neu co may in.
+8) Dong ca va doi chieu tien.
+9) Vao Bao cao xem doanh thu.
+10) Vao Cai dat -> Ho tro ky thuat -> mo thu muc du lieu/log.
+
+UPDATE KHONG MAT DU LIEU
+------------------------
+Khi co ban moi:
+1) Chay build_release.bat o source ban moi.
+2) Upload file:
+    release\ANTU_POS_V2_Module38_v2.0.38.zip
+   len hosting/Google Drive direct link.
+3) Tao update manifest:
+
+    py tools\make_update_manifest.py --version 2.0.38 --package release\ANTU_POS_V2_Module38_v2.0.38.zip --url "LINK_TAI_TRUC_TIEP" --notes "Cap nhat Module 38"
+
+4) Upload release\update_manifest.json len link co dinh.
+5) Trong update_config.json dien manifest_url link co dinh do.
+
+CAN LUU Y
+---------
+- Khong copy de file antu_pos.db trong AppData neu chua backup.
+- Neu loi, gui file log trong:
+    %LOCALAPPDATA%\AN TU POS\logs
+- Truoc khi update lon, nen bam Backup thu cong trong Cai dat.

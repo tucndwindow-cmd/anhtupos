@@ -1,0 +1,20 @@
+AN TU POS MODULE 91 - WINDOWS REAL TEST
+Version 2.1.6
+
+Mục tiêu:
+1. Kiểm tra Windows nhận đúng phiên bản AN TU POS trong Registry.
+2. Xác nhận thư mục cài đặt tồn tại.
+3. Tạo file probe trong %LOCALAPPDATA%\AN TU POS để kiểm tra bảo toàn dữ liệu.
+4. Tính SHA256 installer khi truyền đường dẫn bộ cài.
+5. Xuất báo cáo windows_real_test_result.txt.
+
+Cách chạy trên Windows:
+- Giải nén mã nguồn.
+- Build installer theo quy trình có sẵn của dự án.
+- Mở PowerShell tại thư mục dự án và chạy:
+  powershell -ExecutionPolicy Bypass -File tools\windows_real_test.ps1 -Installer "đường_dẫn_tới_setup.exe"
+
+Quan trọng:
+Môi trường tạo Module 91 không phải Windows nên không thể giả vờ xác nhận UAC,
+Registry, Inno Setup, driver máy in hoặc cài/gỡ EXE thật. Script này tạo vòng kiểm tra
+thực tế trên chính máy Windows của người dùng và lưu kết quả để gửi lại kiểm tra.

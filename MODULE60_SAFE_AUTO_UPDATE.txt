@@ -1,0 +1,21 @@
+MODULE 60 - SAFE AUTO UPDATE
+Version 2.0.60
+
+Đã gia cố cập nhật tự động:
+- Kiểm tra app/channel/version/package_url/SHA256 trong manifest.
+- Chỉ chấp nhận version đúng định dạng.
+- Giới hạn gói tải xuống 500MB.
+- Giới hạn dung lượng giải nén 1GB.
+- Chặn path traversal, đường dẫn tuyệt đối và symlink trong ZIP.
+- Chặn gói update ghi vào data/backups/logs/license/update.
+- Chặn ghi đè antu_pos.db, license.key, machine.id.
+- Kiểm tra version.json trong ZIP khớp manifest.
+- Kiểm tra SHA256 trước khi cài.
+- Tạo backup database trước update.
+- Tạo backup file chương trình trước ghi đè.
+- Rollback file chương trình nếu cài thất bại.
+- Ghi last_update_result.json.
+- Build thêm ANTU Updater.exe.
+- Khi cài trong Program Files, updater xin quyền quản trị qua UAC.
+- Thêm update_smoke_test.py và update_safety_check.py.
+- Không thay đổi database người dùng.

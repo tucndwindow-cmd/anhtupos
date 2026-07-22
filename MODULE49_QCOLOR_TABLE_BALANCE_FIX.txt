@@ -1,0 +1,16 @@
+MODULE 49 - QCOLOR & TABLE BALANCE FIX
+Version 2.0.49
+
+Sửa lỗi theo ảnh:
+- Sửa lỗi mở Hóa đơn: NameError: name 'QColor' is not defined.
+- Quét toàn bộ source để đảm bảo file nào dùng QColor đều có import đúng.
+- Chuẩn hóa bảng có cột Thao tác:
+  + Hàng cao vừa phải 52px.
+  + Cột thao tác cố định 176-188px tùy màn.
+  + Nút thao tác cố định kích thước, không bị che chữ.
+- Cân bằng font/padding bảng:
+  + Font bảng 13px.
+  + Header 13px, chiều cao vừa phải.
+  + Cell padding vừa phải, không quá to/nhỏ.
+- Sửa các màn: Hóa đơn, Nhà cung cấp, Khách hàng, Nhân viên, Công nợ và các bảng liên quan.
+- Không thay đổi database.

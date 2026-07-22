@@ -1,0 +1,7 @@
+MODULE 68 - COMMERCIAL INTERACTION POLISH
+
+- Đồng bộ trạng thái focus/hover/disabled và khả năng điều hướng bàn phím.
+- Chuẩn hóa checkbox, radio, menu, list, tree, splitter và status bar.
+- Tự thêm tooltip cho các nút có nhãn để giao diện dễ hiểu hơn.
+- Tinh chỉnh khoảng cách ô thao tác trong bảng, giữ nút cân giữa và không cắt viền ở DPI cao.
+- Không thay đổi database hoặc logic nghiệp vụ.

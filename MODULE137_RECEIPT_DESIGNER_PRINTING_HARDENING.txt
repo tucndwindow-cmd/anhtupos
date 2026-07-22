@@ -1,0 +1,7 @@
+MODULE 137 - RECEIPT DESIGNER & PRINTING HARDENING
+
+- Hóa đơn 58/80 mm tự tính chiều cao theo số dòng tên sản phẩm.
+- Xem trước PNG trước khi in.
+- QR động hỗ trợ {amount}, {invoice}, {customer}.
+- In thử và in thật giữ nguyên đường đi nghiệp vụ hiện có.
+- Có smoke test cho hóa đơn 120 mặt hàng tên dài.

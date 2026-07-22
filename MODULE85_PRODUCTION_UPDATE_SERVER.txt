@@ -1,0 +1,39 @@
+AN TU POS - MODULE 85: PRODUCTION UPDATE SERVER
+Version 2.0.86
+
+MỤC TIÊU
+- Xuất bản bản cập nhật lên một thư mục web tĩnh qua HTTPS.
+- Máy khách đọc latest.json, tải đúng gói ZIP và kiểm tra SHA256.
+- Hỗ trợ nhiều URL manifest để tự chuyển sang máy chủ dự phòng.
+- Dữ liệu bán hàng trong AppData không nằm trong gói cập nhật.
+
+QUY TRÌNH PHÁT HÀNH
+1. Chạy build_release.bat để tạo gói ZIP trong release.
+2. Chạy ví dụ:
+   python tools\prepare_update_server_release.py ^
+     --package release\ANTU_POS_V2_Module86_v2.0.86.zip ^
+     --base-url https://updates.tenmiencuaban.vn/antu-pos/stable/ ^
+     --out-dir release\update_server\stable
+3. Tải toàn bộ nội dung release\update_server\stable lên đúng thư mục public.
+4. Mở latest.json bằng trình duyệt để xác nhận máy chủ trả JSON, không trả trang đăng nhập/HTML.
+5. Sao chép update_config.production.json thành update_config.json trong bộ cài thương mại.
+6. Chạy tools\check_update_server.py --manifest-url <URL latest.json> trước khi phát hành.
+
+YÊU CẦU MÁY CHỦ
+- HTTPS hợp lệ, không dùng chứng chỉ tự ký trên máy khách thương mại.
+- Cho phép tải file .json, .zip và .sha256.
+- Không sửa nội dung ZIP sau khi đã tạo manifest.
+- latest.json nên đặt Cache-Control: no-cache hoặc max-age ngắn.
+- File ZIP có thể đặt Cache-Control: public, max-age dài vì tên file chứa version.
+- Nên bật HTTP Range để tải tiếp hiệu quả, nhưng updater vẫn có thể tải lại nếu server không hỗ trợ.
+
+MÁY CHỦ PHÙ HỢP
+- Hosting tĩnh trên tên miền riêng.
+- GitHub Releases/CDN, với package_url trỏ thẳng file ZIP và manifest đặt ở hosting tĩnh.
+- Cloudflare R2, Amazon S3 hoặc dịch vụ object storage có HTTPS công khai.
+
+AN TOÀN
+- Không đưa antu_pos.db, license, backup, logs hoặc thư mục AppData vào gói ZIP.
+- Luôn giữ SHA256 trong manifest.
+- Không thay latest.json trước khi file ZIP đã tải lên hoàn tất.
+- Khi rollback release, chỉ trỏ latest.json về gói version đã kiểm tra; không sửa file ZIP cũ.

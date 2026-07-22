@@ -1,0 +1,8 @@
+AN TU POS Module123 - UI Polish Final
+- Global event filter repairs every dialog and table at show/resize time.
+- Dialog labels wrap and resize; buttons remain reachable on 1366x768 and high DPI.
+- Every action column is detected by header and widened from actual button size.
+- Rows containing action buttons are raised automatically.
+- Horizontal scrolling is enabled instead of clipping right-side actions.
+- Targeted widths corrected for invoices, customers, suppliers and staff.
+- No business logic or database workflow changed.

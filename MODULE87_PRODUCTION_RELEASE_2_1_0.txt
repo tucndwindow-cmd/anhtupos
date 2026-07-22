@@ -1,0 +1,23 @@
+AN TU POS - MODULE 87 / PRODUCTION RELEASE 2.1.6
+
+Mục tiêu
+- Đóng băng chức năng cho bản thương mại đầu tiên.
+- Đồng bộ toàn bộ metadata, installer, updater và hồ sơ phát hành.
+- Chỉ cho phép phát hành khi Production Release Gate đạt PASS.
+
+Nguyên tắc an toàn dữ liệu
+- Không đóng gói database người dùng vào thư mục chương trình khi cập nhật.
+- Không xóa thư mục dữ liệu khi gỡ cài đặt.
+- Cập nhật chỉ thay file chương trình và có rollback.
+- Backup dữ liệu trước các thao tác phục hồi hoặc reset.
+
+Quy trình phát hành
+1. Chạy run_full_checks.bat.
+2. Chạy build_release.bat để tạo gói cập nhật và manifest.
+3. Chạy build_installer.bat trên Windows có Inno Setup.
+4. Chạy tools\windows_installer_rc_test.ps1 trên máy Windows sạch.
+5. Kiểm tra SHA256 và tải gói lên update server HTTPS.
+6. Cài thử nâng cấp từ phiên bản cũ, kiểm tra dữ liệu và máy in.
+7. Ký duyệt checklist trước khi công bố.
+
+Không thêm tính năng mới vào nhánh 2.1.6. Chỉ sửa lỗi nghiêm trọng, lỗi dữ liệu, lỗi bảo mật hoặc lỗi cài đặt.

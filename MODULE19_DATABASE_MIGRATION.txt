@@ -1,0 +1,37 @@
+ANTU POS V2 - MODULE 19
+========================
+
+Module này bổ sung hệ thống Database Migration an toàn.
+
+Mục tiêu:
+- Khi phần mềm nâng cấp phiên bản mới, nếu cần thêm bảng/cột mới thì tự cập nhật database cũ.
+- Không xóa dữ liệu cũ.
+- Không bắt người dùng gỡ/cài lại.
+- Tự backup database trước khi chạy migration.
+
+File mới:
+- core/migrations.py
+
+Đã kết nối vào:
+- core/app.py
+
+Khi mở phần mềm:
+1. Đảm bảo database và settings tồn tại.
+2. Kiểm tra bảng schema_migrations.
+3. Chạy các migration chưa từng chạy.
+4. Ghi lại version đã chạy.
+5. Backup database trước khi thay đổi schema.
+
+Migration hiện có:
+001_core_compatibility:
+- Chuẩn hóa các cột cần cho V2.
+
+002_activity_log_table:
+- Tạo bảng activity_logs cho nhật ký DB sau này.
+
+003_supplier_debt_base:
+- Tạo nền tảng bảng công nợ nhà cung cấp.
+
+Lưu ý:
+- Dữ liệu thật vẫn nằm trong %LOCALAPPDATA%\AN TU POS\data\antu_pos.db
+- Backup nằm trong %LOCALAPPDATA%\AN TU POS\backups

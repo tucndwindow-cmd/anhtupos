@@ -1,0 +1,9 @@
+ANTU POS V2 Module 17
+
+Đã sửa:
+- Sidebar: chữ menu luôn sáng rõ, nền sidebar xanh đậm hơn, logo rõ hơn.
+- Bán hàng: sau khi hoàn tất đơn hàng tự phát tín hiệu cập nhật Dashboard.
+- Dashboard: tự làm mới khi quay lại Tổng quan và sau khi bán hàng.
+- Nhật ký: tạo hóa đơn từ Bán hàng được ghi vào nhật ký hoạt động.
+
+Nếu vẫn thấy chữ mờ, kiểm tra đang chạy đúng Module17, không phải Module16 cũ.

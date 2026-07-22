@@ -1,0 +1,12 @@
+ANTU POS - MODULE 74: SỔ QUỸ THU CHI VÀ DÒNG TIỀN
+Version 2.0.74
+
+- Bổ sung màn hình Sổ quỹ thống nhất, lọc theo thời gian, loại và hình thức thanh toán.
+- Lập phiếu thu/phiếu chi thủ công với mã chứng từ riêng.
+- Hiển thị tổng thu, tổng chi và chênh lệch trong kỳ.
+- Thanh toán nợ khách hàng tự sinh phiếu thu; trả nợ nhà cung cấp tự sinh phiếu chi.
+- Hoàn tiền trả hàng tự sinh phiếu chi.
+- Giao dịch tự động không được hủy thủ công để bảo toàn đối soát.
+- Phiếu thủ công dùng cơ chế hủy mềm, không xóa lịch sử.
+- Thu/chi tiền mặt trong ca được tính vào tiền dự kiến khi chốt ca.
+- Migration chỉ tạo bảng/index mới, không xóa hay ghi đè dữ liệu cũ.

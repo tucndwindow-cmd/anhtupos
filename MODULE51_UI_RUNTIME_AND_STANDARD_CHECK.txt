@@ -1,0 +1,13 @@
+MODULE 51 - UI RUNTIME & STANDARD CHECK
+Version 2.0.51
+
+Đã làm:
+- Thêm tools/ui_runtime_check.py để test mở từng màn bằng Qt offscreen trên máy có PySide6.
+- Rà static toàn bộ UI:
+  + Không có file dùng QColor/QDate/QTimer... mà thiếu import.
+  + Không có row height ngoài khoảng chuẩn 42-60.
+- Thêm check_ui_static_quality vào tools/release_check.py.
+- Thêm check_ui_runtime_tool_exists vào release check.
+- Thêm normalize_page_tables và normalize_page_buttons trong ui/modern_components.py.
+- MainWindow tự chuẩn hóa bảng/nút khi mở từng trang.
+- Không thay đổi database hoặc logic nghiệp vụ.

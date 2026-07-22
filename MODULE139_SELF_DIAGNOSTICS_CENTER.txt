@@ -1,0 +1,7 @@
+ANTU POS V3 - MODULE 139
+SELF DIAGNOSTICS CENTER
+
+- Trung tâm chẩn đoán trực quan trong Cài đặt.
+- Kiểm tra database, quyền ghi, backup, license, update và máy in.
+- Chỉ cho phép sửa tự động các lỗi an toàn: tạo backup, tạo lại thư mục, xóa trạng thái update JSON bị hỏng.
+- Không tự sửa database lỗi và không xóa trạng thái update hợp lệ.

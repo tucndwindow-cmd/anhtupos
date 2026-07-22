@@ -1,0 +1,6 @@
+MODULE 16 - UI FIX
+
+- Làm sidebar nền xanh đậm rõ hơn, chữ menu luôn sáng rõ khi không hover.
+- Thu gọn khoảng cách menu để đủ trên màn hình thấp.
+- Sửa cửa sổ Thêm/Sửa sản phẩm: nội dung có thanh cuộn, nút Lưu/Hủy luôn nằm dưới và không bị khuất.
+- Giữ nguyên chức năng từ Module 15.

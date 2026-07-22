@@ -1,0 +1,16 @@
+MODULE 42 - MODERN UI 2026
+Version 2.0.42
+
+Đại tu giao diện theo hướng phần mềm POS thương mại:
+- Design system chung: màu, input, button, table, scrollbar, focus state.
+- Sidebar nền navy mới, chia 4 nhóm: Bán hàng, Hàng hóa, Đối tác, Quản trị.
+- Menu có trạng thái active rõ, giảm cảm giác danh sách dài.
+- Topbar cao 76px, tiêu đề + mô tả trang + user chip + thời gian.
+- Cài đặt bỏ giao diện cuộn dài.
+- Cài đặt chuyển sang navigation 5 mục:
+  Cửa hàng / Bảo mật / Sao lưu dữ liệu / Cập nhật / Hỗ trợ kỹ thuật.
+- Mỗi mục chỉ hiển thị nội dung cần thiết.
+- Nút hành động thu gọn, không còn kéo dài toàn màn hình.
+- Khu vực nguy hiểm được tách riêng bằng warning card.
+- Giữ nguyên toàn bộ logic lưu cài đặt, backup, restore, update, diagnostics.
+- Không thay đổi database hoặc dữ liệu bán hàng.

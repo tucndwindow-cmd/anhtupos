@@ -1,0 +1,8 @@
+AN TU POS V3 - MODULE 131
+RELEASE READINESS & SAFE DIAGNOSTICS
+
+1. Bổ sung kiểm tra metadata phát hành động theo version.json, không còn khóa cứng Module126/3.1.0.
+2. Đưa Transaction Atomicity, Schema Consolidation và Support Bundle Safety vào preflight release.
+3. Bổ sung gói hỗ trợ ZIP an toàn gồm báo cáo chẩn đoán, version và log giới hạn dung lượng.
+4. Gói hỗ trợ tuyệt đối không chứa database, license.key, machine.id hoặc trạng thái license.
+5. Giữ nguyên version 3.1.0 trong nhánh source thử nghiệm; chưa phát hành installer mới.

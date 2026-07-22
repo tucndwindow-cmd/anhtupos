@@ -1,0 +1,7 @@
+MODULE147 INSTALLER OUTPUT FIX
+
+- Đọc version tự động từ version.json.
+- Ép Inno Setup xuất file vào đường dẫn tuyệt đối release.
+- Lưu log tại release\installer_build.log.
+- Tự tìm và sao chép setup nếu Inno Setup tạo ở vị trí khác.
+- Kiểm tra file tồn tại và dung lượng lớn hơn 0 byte.

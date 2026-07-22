@@ -1,0 +1,7 @@
+AN TU POS Module122 - Installer Build Fix
+- Sửa lỗi build_installer.bat kiểm tra .venv trước khi build_release tạo .venv.
+- build_installer.bat giờ tự chạy build_release trước.
+- Tìm ISCC.exe ở PATH, Program Files, Program Files (x86) và LocalAppData.
+- Xóa file setup cũ trước khi biên dịch để tránh nhầm kết quả.
+- build_final_release.bat tự mở Explorer và chọn file setup sau khi thành công.
+- final_release_check.bat không còn pause ở giữa quy trình tự động.

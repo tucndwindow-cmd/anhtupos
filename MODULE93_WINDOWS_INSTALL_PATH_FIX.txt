@@ -1,0 +1,16 @@
+AN TU POS MODULE 93 - WINDOWS INSTALL PATH FIX
+Version: 2.1.6
+
+Nguyên nhân:
+Bài test cũ truyền /DIR=C:\Program Files\AN TU POS qua Start-Process.
+Đường dẫn có dấu cách bị tách, khiến Inno Setup cài nhầm vào C:\Program.
+
+Đã sửa:
+- Không truyền /DIR trong bài test.
+- Dùng DefaultDirName của installer.
+- Đọc InstallLocation thật từ Registry.
+- Chặn C:\, C:\Program, C:\Program Files và các đường dẫn quá rộng.
+- Chỉ chấp nhận thư mục riêng có tên AN TU POS.
+- Tiếp tục kiểm tra SHA256 toàn bộ dữ liệu trước/sau cài và sau gỡ.
+
+Không chạy uninstaller cũ tại C:\Program\unins000.exe trước khi kiểm tra thư mục C:\Program.

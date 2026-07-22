@@ -1,0 +1,14 @@
+MODULE 31 - RÀ GIAO DIỆN TOÀN BỘ PHẦN MỀM
+
+Mục tiêu:
+- Chỉnh độ dễ đọc của toàn bộ phần mềm sau khi người dùng phản ánh một số dòng bị sát/khó nhìn.
+- Không thay đổi dữ liệu, database, backup, license hoặc nghiệp vụ bán hàng.
+
+Đã làm:
+1. Thêm ui/ui_polish.py để tự chuẩn hóa giao diện khi từng trang được mở.
+2. Ô nhập, combobox, nút bấm được tăng chiều cao tối thiểu để không bị đè chữ khi Windows scale 125%-150%.
+3. Bảng dữ liệu có chiều cao dòng/header lớn hơn, chọn theo hàng và dễ đọc hơn.
+4. Áp dụng cho Tổng quan, Bán hàng, Sản phẩm, Hóa đơn, Kho hàng, Khách hàng, Nhà cung cấp, Nhập hàng, Lịch sử nhập, Báo cáo, Nhật ký, Cài đặt.
+5. Giữ nguyên cơ chế AppData: update/cài lại không mất dữ liệu.
+
+Version: 2.0.31

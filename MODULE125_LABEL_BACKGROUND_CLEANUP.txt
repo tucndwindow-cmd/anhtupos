@@ -1,0 +1,6 @@
+AN TU POS Module125 - Label Background Cleanup
+- Xóa vệt nền xám thừa phía sau chữ trong khu vực Tổng thanh toán và hướng dẫn phím tắt.
+- Bổ sung xử lý toàn cục để QLabel không kế thừa nền QWidget ngoài ý muốn.
+- Giữ nguyên các nhãn có nền chủ ý như badge khách hàng, trạng thái và thẻ thông tin.
+- Làm nút Thanh toán rõ nét, đồng nhất trạng thái hover/pressed/disabled.
+- Không thay đổi nghiệp vụ, database hoặc dữ liệu người dùng.

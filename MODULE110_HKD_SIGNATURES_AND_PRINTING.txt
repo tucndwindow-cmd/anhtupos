@@ -1,0 +1,5 @@
+AN TU POS Module110 - Hoàn thiện ký sổ và in biểu mẫu HKD
+- Thêm Người lập biểu, Chủ hộ ký sổ, Địa danh ký sổ.
+- Xuất Excel/PDF có ngày ký, vị trí ký, họ tên người lập và chủ hộ.
+- Excel có số trang, vùng in, tiêu đề lặp lại khi qua trang.
+- Không thay đổi nghiệp vụ bán hàng, database hóa đơn hoặc bộ cài.

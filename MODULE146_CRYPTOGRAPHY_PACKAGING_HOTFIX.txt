@@ -1,0 +1,10 @@
+AN TU POS V3.1.5 - Cryptography Packaging Hotfix
+
+Fixed startup error: ModuleNotFoundError: No module named cryptography
+
+Changes:
+- Added cryptography to requirements.txt.
+- Added cryptography submodules, data files and dynamic libraries to ANTU_POS.spec.
+- build_release.bat now stops before PyInstaller if cryptography cannot be imported.
+
+Important: delete the old .venv/build/dist and rebuild the installer.

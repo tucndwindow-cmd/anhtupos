@@ -1,0 +1,30 @@
+ANTU POS V2 - MODULE 20: AUTO UPDATER
+
+Đã bổ sung nền tảng tự động cập nhật:
+
+1. core/updater.py
+   - Đọc version.json
+   - Đọc update_config.json
+   - Kiểm tra manifest phiên bản mới
+   - Tải gói cập nhật .zip
+   - Kiểm tra SHA256 nếu có
+   - Backup database trước khi cập nhật
+   - Chuẩn bị chạy updater riêng
+
+2. updater_runner.py
+   - Đợi app cũ thoát
+   - Giải nén gói cập nhật
+   - Copy file chương trình mới vào thư mục cài đặt
+   - Không ghi đè dữ liệu AppData
+   - Mở lại chương trình sau cập nhật
+
+3. update_config.json
+   - Mặc định enabled=false để không tự tải khi chưa có server cập nhật
+   - Khi có nơi lưu bản cập nhật, đặt enabled=true và điền manifest_url
+
+4. update_manifest_sample.json
+   - Mẫu manifest cho bản phát hành mới
+
+Lưu ý:
+- Database, license và backup đã được tách sang AppData từ Module 18 nên cập nhật không làm mất dữ liệu.
+- Module này là nền tảng updater. Khi đóng gói bản Setup chính thức, updater_runner.py sẽ đi kèm bộ cài.

@@ -1,0 +1,16 @@
+ANTU POS V2 - MODULE 21
+
+Các lỗi đã sửa:
+1. Sửa lỗi đơ/chờ lâu/RecursionError Stack overflow khi mở trang.
+   - Nguyên nhân: MainWindow.open_page() gọi Sidebar.select(); Sidebar.select() lại emit page_selected; signal này gọi lại open_page() tạo vòng lặp vô hạn.
+   - Cách sửa: thêm Sidebar.set_active() chỉ đổi trạng thái nút; chỉ emit page_selected khi người dùng thật sự bấm menu.
+
+2. Tự làm mới dữ liệu sau thanh toán.
+   - Khi tạo hóa đơn thành công, MainWindow.refresh_dashboard() sẽ làm mới các trang đã mở: Tổng quan, Hóa đơn, Kho hàng, Báo cáo, Nhật ký.
+   - Không cần bấm Làm mới thủ công nếu trang đã được mở trước đó.
+
+3. Kiểm tra cú pháp toàn bộ mã nguồn bằng compileall: PASS.
+
+Ghi chú:
+- Database vẫn nằm trong AppData theo nền tảng Module 18-20, nên cập nhật code không làm mất dữ liệu bán hàng cũ.
+- File antu_pos.db đi kèm chỉ là DB mẫu/khởi tạo; dữ liệu thật của máy người dùng sẽ ưu tiên ở AppData\Local\AN TU POS\data\antu_pos.db.

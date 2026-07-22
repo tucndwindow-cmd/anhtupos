@@ -1,0 +1,26 @@
+ANTU POS V2 - MODULE 28
+=======================
+
+Mục tiêu:
+- Kiểm thử sâu thao tác giao diện trước khi dùng thật trên máy bán hàng.
+- Giảm lỗi phát sinh ở màn hình Bán hàng khi nhân viên thao tác nhanh.
+
+Đã sửa / bổ sung:
+1. Màn hình Bán hàng hiển thị sản phẩm đang bán ngay khi mở trang, không bắt buộc phải gõ tìm kiếm trước.
+2. Không đưa sản phẩm Ngừng bán vào màn hình POS và quét mã vạch.
+3. Khi sản phẩm hết hàng, bấm thêm vào giỏ sẽ cảnh báo ngay.
+4. Khi thêm nhiều lần vượt tồn kho, phần mềm cảnh báo sớm thay vì đợi tới lúc thanh toán.
+5. Ô số lượng trong giỏ được giới hạn theo tồn kho và đơn vị quy đổi.
+6. Khi đổi đơn vị bán, nếu đơn vị lớn hơn tồn kho hiện tại, phần mềm tự cảnh báo và chỉnh số lượng phù hợp.
+7. Đồng bộ lại version/build/release_check lên 2.0.30.
+8. Thêm tools/ui_smoke_test.py để kiểm tra mở nhanh các màn hình bằng Qt offscreen.
+
+Cách kiểm tra nhanh:
+- py tools\release_check.py
+- py tools\ui_smoke_test.py
+- py main.py
+
+Lưu ý dữ liệu:
+- Module 30 không thay đổi vị trí database thật.
+- Database bán hàng vẫn nằm ở %LOCALAPPDATA%\AN TU POS\data\antu_pos.db.
+- Cài lại/cập nhật không được xóa thư mục %LOCALAPPDATA%\AN TU POS nếu muốn giữ dữ liệu.

@@ -1,0 +1,27 @@
+MODULE 52 - BUSINESS SMOKE TEST
+Version 2.0.52
+
+Đã thêm kiểm thử sâu nghiệp vụ chính:
+- tools/business_smoke_test.py
+- run_full_checks.bat
+
+Business smoke test kiểm tra:
+- Migration database.
+- Đăng nhập admin.
+- Thêm sản phẩm.
+- Thêm khách hàng.
+- Mở ca.
+- Bán hàng và trừ tồn kho.
+- Thêm nhà cung cấp.
+- Nhập hàng và cộng tồn kho.
+- Tạo công nợ.
+- Thanh toán công nợ từng phần.
+- Báo cáo bán chạy/doanh thu/tồn kho.
+- Đóng ca và đối chiếu tiền.
+
+Kết quả trong môi trường kiểm thử:
+- business_smoke_test.py: PASS
+- compile Python: PASS
+- release_check.py: PASS
+
+Không thay đổi database thật của người dùng.

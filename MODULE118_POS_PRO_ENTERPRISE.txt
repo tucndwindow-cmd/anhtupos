@@ -1,0 +1,9 @@
+AN TU POS Module118 - POS Pro Enterprise
+- Quét mã vạch liên tục, tự nhận sau khi máy quét nhập xong.
+- Mã vạch phụ theo đơn vị/tỷ lệ được thêm đúng đơn vị vào giỏ.
+- Thanh toán kết hợp tiền mặt, chuyển khoản, thẻ/ví và công nợ.
+- Lưu chi tiết từng phần thanh toán theo hóa đơn.
+- Tạo nhanh khách hàng ngay tại POS.
+- Hiển thị hạng thành viên và điểm tích lũy tại POS.
+- Phím F5 làm mới, giữ F2/F4/F8/Esc.
+- Giữ nguyên giữ đơn, in hóa đơn, tồn kho và dữ liệu cũ.

@@ -1,0 +1,54 @@
+CHECKLIST KIỂM THỬ AN TU POS RELEASE 1.0
+========================================
+
+A. Kiểm tra khởi động
+[ ] Chạy main.py được trên máy lập trình.
+[ ] Chạy file EXE sau khi build.
+[ ] Không báo lỗi license sau khi đã kích hoạt.
+[ ] Không tạo database trong thư mục cài đặt khi đã có AppData.
+
+B. Kiểm tra dữ liệu an toàn
+[ ] Database thật nằm ở %LOCALAPPDATA%\AN TU POS\data\antu_pos.db.
+[ ] Cài lại phần mềm không mất sản phẩm/hóa đơn.
+[ ] Update phần mềm không mất dữ liệu.
+[ ] Backup tự động có tạo file trong backups.
+[ ] Restore backup hợp lệ thành công.
+[ ] Restore file sai không cho ghi đè database hiện tại.
+
+C. Kiểm tra bán hàng
+[ ] Thêm sản phẩm mới.
+[ ] Tìm sản phẩm ở màn Bán hàng.
+[ ] Thêm vào giỏ hàng.
+[ ] Thanh toán thành công.
+[ ] Tồn kho giảm đúng.
+[ ] Hóa đơn xuất hiện trong trang Hóa đơn.
+[ ] Tổng quan tự cập nhật doanh thu/đơn hàng.
+[ ] Nhật ký ghi nhận giao dịch.
+
+D. Kiểm tra nhập hàng/kho
+[ ] Tạo nhà cung cấp.
+[ ] Tạo phiếu nhập.
+[ ] Tồn kho tăng đúng.
+[ ] Xóa phiếu nhập không làm tồn âm.
+[ ] Trang Kho hàng hiển thị đúng tồn hiện tại.
+
+E. Kiểm tra báo cáo/lợi nhuận
+[ ] Báo cáo doanh thu theo ngày đúng.
+[ ] Lợi nhuận đúng khi bán đơn vị cơ bản.
+[ ] Lợi nhuận đúng khi bán đơn vị quy đổi.
+[ ] Xuất Excel được.
+
+F. Kiểm tra đóng gói
+[ ] build_release.bat PASS.
+[ ] dist\AN TU POS\AN TU POS.exe chạy được.
+[ ] release\ANTU_POS_V2_Module26_v2.0.26.zip được tạo.
+[ ] build_installer.bat tạo bộ cài thành công.
+[ ] Shortcut Desktop mở đúng phần mềm.
+
+G. Kiểm tra update
+[ ] update_config.json có manifest_url đúng link thật.
+[ ] update_manifest.json có version mới hơn bản đang cài.
+[ ] sha256 đúng với file update zip.
+[ ] Bấm Kiểm tra cập nhật ngay thấy bản mới.
+[ ] Trước update có backup database.
+[ ] Update xong mở lại không mất dữ liệu.

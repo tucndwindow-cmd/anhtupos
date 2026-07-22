@@ -1,0 +1,7 @@
+AN TU POS Module112 - Nhật ký hệ thống nâng cao
+- Lọc theo từ khóa, người dùng, nhóm, trạng thái và khoảng ngày.
+- Tìm cả dữ liệu trước/sau thay đổi.
+- Xem chi tiết before/after bằng cửa sổ riêng.
+- Xuất TXT và Excel theo bộ lọc.
+- Ghi nhật ký đăng nhập thành công.
+- Giữ phân quyền dọn nhật ký chỉ dành cho Admin.

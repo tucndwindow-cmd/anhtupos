@@ -1,0 +1,8 @@
+AN TU POS Module117 - Barcode & Inventory Pro
+- Nhiều mã vạch cho một sản phẩm, có nhãn, đơn vị và tỷ lệ quy đổi.
+- POS tìm sản phẩm bằng mã chính, SKU hoặc mã vạch phụ.
+- Phân biệt trạng thái âm kho, hết hàng, sắp hết và đủ hàng.
+- Nhật ký kho có bộ lọc thời gian, loại giao dịch, từ khóa và xuất Excel.
+- Dự báo số ngày còn hàng theo tốc độ bán 14/30/60 ngày.
+- Đề nghị số lượng nhập để đạt mức tồn an toàn.
+- Giữ nguyên kiểm kê, điều chỉnh tồn và xuất báo cáo tồn kho.

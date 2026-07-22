@@ -1,0 +1,17 @@
+MODULE 50 - SHELL & DASHBOARD POLISH
+Version 2.0.50
+
+Nâng cấp giao diện chi tiết:
+- Sidebar thu gọn hợp lý 228px, cân lại khoảng cách menu, group label và font.
+- Topbar cao 72px, cân lại title/user chip.
+- Bổ sung subtitle riêng cho toàn bộ các trang.
+- Đại tu Dashboard:
+  + Header chuyên nghiệp hơn.
+  + Stat card gọn, rõ số liệu, giảm emoji rối.
+  + Panel doanh thu/top sản phẩm/cảnh báo tồn kho đồng bộ.
+  + Chart dùng nền và màu chữ nhẹ hơn.
+- Rà tự động toàn bộ page:
+  + Không có row height ngoài khoảng hợp lý.
+  + Không có font page bất thường quá lớn.
+  + Không còn file dùng QColor mà thiếu import.
+- Không thay đổi database và logic nghiệp vụ.

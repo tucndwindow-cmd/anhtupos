@@ -1,0 +1,25 @@
+ANTU POS V3 - MODULE 130: PRODUCTION STRESS & RECOVERY
+=====================================================
+
+Mục tiêu
+- Tạo cổng kiểm thử bắt buộc trước khi build/phát hành.
+- Kiểm tra rollback nguyên tử khi lỗi giữa quá trình tạo hóa đơn.
+- Kiểm tra backup/restore, update smoke và migration tập trung.
+- Kiểm tra hiệu năng với dữ liệu lớn trong vùng dữ liệu tạm.
+
+Sửa lỗi hồi quy
+- Hóa đơn công nợ có paid_amount nhưng không truyền payment_splits trước đây ghi toàn bộ
+  giá trị hóa đơn thành công nợ.
+- Nay phần trả trước được ghi là tiền mặt, phần còn lại mới ghi công nợ.
+
+Cách chạy
+  python tools/production_stress_recovery_gate.py
+
+Tăng quy mô kiểm thử
+  set ANTU_GATE_PRODUCTS=10000
+  set ANTU_GATE_SALES=20000
+  python tools/production_stress_recovery_gate.py
+
+An toàn
+- Tất cả bài kiểm thử mới dùng LOCALAPPDATA tạm.
+- Không đọc hoặc ghi database thật của người dùng.

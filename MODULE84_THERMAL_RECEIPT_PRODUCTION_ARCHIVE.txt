@@ -1,0 +1,10 @@
+AN TU POS MODULE 84 - THERMAL RECEIPT PRODUCTION
+Version 2.0.86
+
+- Giấy nhiệt 58 mm và 80 mm.
+- Chọn máy in Windows trong Cài đặt > Máy in hóa đơn.
+- In thử trước khi bán hàng.
+- Logo cửa hàng và QR chuyển khoản tùy chọn.
+- Hóa đơn dài tự tăng chiều cao, không cắt sản phẩm cuối.
+- Tên hàng dài tự xuống dòng.
+- Hiển thị tiền hàng, giảm giá, phải thu, khách đưa, tiền thừa và còn nợ.

@@ -1,0 +1,9 @@
+MODULE 79 - COMMERCIAL INSTALLER & RELEASE PIPELINE
+Version 2.0.79
+
+- Bộ cài Inno Setup hỗ trợ cài mới/nâng cấp tại chỗ.
+- Dữ liệu thật trong %LOCALAPPDATA%\AN TU POS được giữ nguyên khi nâng cấp hoặc gỡ cài đặt.
+- Kiểm tra ứng dụng đang chạy trước khi cài/gỡ.
+- Tạo shortcut Desktop, Start Menu, hướng dẫn nhanh và mục gỡ cài đặt.
+- Build release tự sinh SHA256 và update manifest.
+- Có installer_release_check.py để chặn cấu hình phát hành không an toàn.

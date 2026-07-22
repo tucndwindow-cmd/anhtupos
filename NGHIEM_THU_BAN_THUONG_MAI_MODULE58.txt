@@ -1,0 +1,55 @@
+NGHIỆM THU BẢN THƯƠNG MẠI - AN TU POS MODULE 58
+================================================
+
+Mục tiêu Module 58:
+- Đưa source về trạng thái có thể kiểm thử, build và bàn giao.
+- Khóa các lỗi từng gặp: chữ mờ, nút bị che, cột bị kéo, emoji lệch font, thiếu import Qt.
+- Chuẩn hóa quy trình trước khi build.
+
+QUY TRÌNH NGHIỆM THU
+--------------------
+1) Chạy:
+   run_full_checks.bat
+
+2) Nếu PASS, chạy:
+   build_release.bat
+
+3) Nếu cần bộ cài:
+   build_installer.bat
+
+4) Cài trên máy Windows test.
+
+5) Kiểm tra bằng mắt theo:
+   CHECKLIST_UI_THUONG_MAI_2026.txt
+
+6) Kiểm tra nghiệp vụ:
+   - Đăng nhập admin/admin123.
+   - Đổi mật khẩu admin.
+   - Thêm sản phẩm.
+   - Bán hàng.
+   - In hóa đơn nếu có máy in.
+   - Mở/đóng ca.
+   - Nhập hàng.
+   - Công nợ.
+   - Báo cáo.
+   - Backup.
+
+TIÊU CHUẨN PASS
+---------------
+[ ] Không lỗi khi mở từng menu.
+[ ] Không còn chữ mờ ở hộp thoại.
+[ ] Không còn hàng/cột che nút.
+[ ] Không còn cột Số tem kéo dài bất thường.
+[ ] Không còn emoji làm lệch chữ nút.
+[ ] Dữ liệu lưu ở AppData, update không mất dữ liệu.
+[ ] Build EXE thành công.
+[ ] Bộ cài Windows chạy được.
+[ ] Backup/restore test được trên dữ liệu thử.
+
+KHI CÓ LỖI
+----------
+Gửi lại:
+- Ảnh màn hình lỗi.
+- Tên màn đang mở.
+- File log trong:
+  %LOCALAPPDATA%\AN TU POS\logs

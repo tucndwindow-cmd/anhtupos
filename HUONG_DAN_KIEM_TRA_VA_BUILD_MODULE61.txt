@@ -1,0 +1,44 @@
+HƯỚNG DẪN KIỂM TRA & BUILD ANTU POS - MODULE 61
+================================================
+
+1) Giải nén source Module 61.
+
+2) Chạy kiểm tra tổng hợp:
+   run_full_checks.bat
+
+Lệnh này sẽ:
+- Tạo .venv nếu chưa có.
+- Cài requirements.txt.
+- Chạy release_check.
+- Chạy UI geometry check.
+- Chạy UI table regression check.
+- Chạy UI text geometry check.
+- Chạy business smoke test.
+- Chạy UI runtime check nếu môi trường có PySide6.
+
+3) Nếu tất cả PASS, build bản chạy:
+   build_release.bat
+
+Kết quả:
+- dist\AN TU POS\AN TU POS.exe
+- release\ANTU_POS_V2_Module61_v2.0.61.zip
+
+4) Nếu muốn tạo bộ cài Windows:
+   build_installer.bat
+
+Kết quả:
+- release\ANTU_POS_Setup_Module61_v2.0.61.exe
+
+5) Dữ liệu thật vẫn lưu ở:
+   %LOCALAPPDATA%\AN TU POS\data\antu_pos.db
+
+6) Trước khi dùng thật:
+- Đăng nhập admin/admin123.
+- Đổi mật khẩu admin.
+- Tạo backup trong Cài đặt.
+- Test bán hàng, nhập hàng, công nợ, chốt ca.
+- Kiểm tra lại UI theo CHECKLIST_UI_THUONG_MAI_2026.txt.
+
+Lưu ý:
+- Không copy đè antu_pos.db nếu chưa backup.
+- Nếu lỗi, gửi file log trong %LOCALAPPDATA%\AN TU POS\logs.

@@ -1,0 +1,11 @@
+AN TU POS Module109 - S1a-HKD / S2a-HKD chi tiết theo sản phẩm
+Căn cứ thiết kế: Thông tư 152/2025/TT-BTC ngày 31/12/2025.
+- S2a lấy từng dòng sale_items, không chỉ lấy tổng hóa đơn.
+- Phân bổ giảm giá hóa đơn theo tỷ trọng giá trị từng dòng sản phẩm.
+- Trừ chính xác refund_amount của từng sản phẩm trả lại.
+- Diễn giải gồm tên sản phẩm, số lượng và đơn vị.
+- Xuất Excel theo bố cục Mẫu S2a-HKD: thông tin HKD, mẫu số,
+  kỳ kê khai, chứng từ A/B, diễn giải C, số tiền 1.
+- Nhóm ngành nghề, tổng cộng từng nhóm, thuế GTGT/TNCN và tổng thuế.
+- S1a tiếp tục tổng hợp doanh thu theo ngày.
+Lưu ý: nhóm ngành và tỷ lệ thuế phải được cấu hình đúng theo hồ sơ thuế thực tế.

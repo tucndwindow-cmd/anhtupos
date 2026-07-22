@@ -1,0 +1,19 @@
+AN TU POS - MODULE 95 - CANONICAL DATA LAYOUT - v2.3.0
+
+Mục tiêu
+- Chỉ sử dụng một database chính: %LOCALAPPDATA%\AN TU POS\data\antu_pos.db
+- Chỉ sử dụng một license chính: %LOCALAPPDATA%\AN TU POS\license\license.key
+- Chỉ sử dụng một machine ID chính: %LOCALAPPDATA%\AN TU POS\license\machine.id
+
+Cơ chế an toàn
+- Kiểm tra SQLite bằng PRAGMA quick_check trước và sau khi chuyển.
+- Copy nguyên tử qua file .migrating rồi os.replace.
+- Không ghi đè file chính đang tồn tại nhưng không hợp lệ.
+- File cũ ở thư mục gốc AppData được chuyển vào legacy_archive, không xóa vĩnh viễn.
+- Tạo data_layout_v2.json để ghi nhận kết quả.
+- Có thể chạy lặp lại mà không làm thay đổi dữ liệu chính.
+
+Kiểm tra
+python tools\data_layout_migration_check.py
+Kết quả yêu cầu:
+=== DATA LAYOUT MIGRATION CHECK PASS ===

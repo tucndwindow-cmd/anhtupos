@@ -1,0 +1,14 @@
+MODULE 59 - PRODUCTION STABILITY
+Version 2.0.59
+
+Đã tăng độ ổn định khi dùng thật:
+- SQLite connect timeout 15 giây.
+- PRAGMA busy_timeout 15000ms.
+- Bật foreign_keys cho mỗi kết nối.
+- Runtime log dùng RotatingFileHandler.
+- Mỗi log tối đa 2MB, giữ 5 bản.
+- Startup snapshot ghi thêm dung lượng database.
+- Thêm production_health_check.py.
+- Thêm production_stability_check.py.
+- Gắn hai kiểm tra mới vào preflight/release.
+- Không đổi schema database và không xóa dữ liệu người dùng.

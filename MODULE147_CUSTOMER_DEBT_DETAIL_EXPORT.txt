@@ -1,0 +1,10 @@
+MODULE 147 - CUSTOMER DEBT DETAIL EXCEL EXPORT - V3.1.6
+
+- Thêm nút "Xuất công nợ chi tiết" tại tab Khách hàng nợ.
+- Chọn khách hàng và khoảng từ ngày/đến ngày.
+- Tính nợ đầu kỳ dựa trên các khoản công nợ và thanh toán trước kỳ.
+- Tách phát sinh ghi nợ và ghi có trong kỳ.
+- Xuất chi tiết sản phẩm ngay dưới từng hóa đơn liên quan.
+- File Excel gồm thông tin cửa hàng, khách hàng, mã KH, điện thoại,
+  nợ đầu kỳ, phát sinh, nợ cuối kỳ và khu vực ký xác nhận.
+- Excel dùng A4 ngang, lặp hàng tiêu đề khi in, định dạng tiền và màu rõ ràng.

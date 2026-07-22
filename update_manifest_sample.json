@@ -1,0 +1,17 @@
+{
+  "app": "AN TU POS",
+  "channel": "stable",
+  "version": "3.1.6",
+  "release_name": "AN TU POS Professional 3.1.6",
+  "package_url": "https://updates.example.com/antu-pos/stable/ANTU_POS_Professional_v3.1.6_Update.zip",
+  "sha256": "PUT_SHA256_HERE_AFTER_BUILD",
+  "size_bytes": 0,
+  "required": false,
+  "published_at": "2026-07-21T00:00:00+07:00",
+  "notes": [
+    "AN TU POS Professional V3.1 Commercial Release",
+    "Tăng độ ổn định giao dịch, migration, backup, update và license offline",
+    "Bổ sung Dashboard Pro, Smart Search, Crash Recovery, Receipt Designer, First Run Wizard và Self Diagnostics",
+    "Giữ nguyên database, license và dữ liệu AppData khi nâng cấp"
+  ]
+}

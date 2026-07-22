@@ -1,0 +1,12 @@
+MODULE 45 - MODERN INVOICES & REPORTS UI
+Version 2.0.45
+
+Đã nâng cấp giao diện:
+- Màn Hóa đơn: tiêu đề hiện đại hơn, filter rõ hơn, bảng dễ đọc hơn.
+- Card thống kê hóa đơn/doanh thu/lợi nhuận đẹp và rõ hơn.
+- Màn Báo cáo: tiêu đề, filter, stat card và bảng đồng bộ với design system mới.
+- Chuẩn hóa input, date edit, combobox, button, table, header.
+- Tăng chiều cao dòng bảng, ẩn vertical header, bật alternating row colors.
+- Giữ nguyên logic lọc hóa đơn, xem chi tiết, in lại, xóa theo khoảng, xuất Excel.
+- Giữ nguyên logic báo cáo nâng cao và xuất Excel.
+- Không thay đổi database.

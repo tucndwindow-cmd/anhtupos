@@ -1,0 +1,16 @@
+AN TU POS PROFESSIONAL 3.1.5 - CHECKLIST NGHIEM THU WINDOWS
+
+[ ] Build build_final_release.bat thành công.
+[ ] Có release\ANTU_POS_Setup_v3.1.5.exe.
+[ ] Cài mới trên Windows 10 x64.
+[ ] Cài mới trên Windows 11 x64.
+[ ] Chạy ở scale 100%, 125%, 150%.
+[ ] Kích hoạt key RSA 1 tháng, 1 năm, vĩnh viễn.
+[ ] Tạo bán hàng, in bill 58 mm và 80 mm.
+[ ] Mất điện/crash thử với database mẫu; mở lại kiểm tra recovery.
+[ ] Nâng cấp đè từ 3.1.4 lên 3.1.5 và giữ nguyên AppData.
+[ ] Gỡ ứng dụng, cài lại và xác nhận dữ liệu vẫn còn.
+[ ] Backup thủ công, auto-backup và restore đều thành công.
+[ ] Update package và manifest chạy qua HTTPS thật.
+[ ] Windows Defender/antivirus quét bộ cài.
+[ ] Ký số bộ cài nếu phát hành rộng.

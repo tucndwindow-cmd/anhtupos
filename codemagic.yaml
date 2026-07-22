@@ -1,0 +1,34 @@
+workflows:
+  antu-pos-android:
+    name: ANTU POS Android Commercial
+    max_build_duration: 30
+    instance_type: linux_x2
+    environment:
+      flutter: stable
+      java: 17
+    working_directory: mobile_app
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+          include: true
+          source: true
+    scripts:
+      - name: Create Android platform when missing
+        script: |
+          if [ ! -d android ]; then
+            flutter create --platforms=android --org vn.antupos --project-name antu_pos_mobile .
+          fi
+      - name: Install packages
+        script: flutter pub get
+      - name: Analyze source
+        script: flutter analyze --no-fatal-infos
+      - name: Run tests
+        script: flutter test
+      - name: Build release APK
+        script: flutter build apk --release
+    artifacts:
+      - mobile_app/build/app/outputs/flutter-apk/*.apk
+      - mobile_app/build/app/outputs/bundle/release/*.aab
+      - flutter_drive.log

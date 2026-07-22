@@ -1,0 +1,48 @@
+BÀN GIAO MODULE 58 - AN TU POS
+==============================
+
+Phiên bản: 2.0.58
+Trạng thái: Release Candidate / bản ứng viên thương mại.
+
+Đã có:
+- POS bán hàng offline.
+- Quản lý sản phẩm.
+- Quản lý kho.
+- Nhập hàng.
+- Nhà cung cấp.
+- Khách hàng.
+- Công nợ.
+- Hóa đơn.
+- Báo cáo.
+- Chốt ca.
+- In hóa đơn.
+- In tem mã vạch/QR.
+- Backup/restore.
+- Tự update theo manifest.
+- Build EXE và bộ cài Windows.
+- Bộ kiểm tra release/preflight/UI/business smoke.
+
+Lệnh quan trọng:
+- py main.py
+- run_full_checks.bat
+- build_release.bat
+- build_installer.bat
+
+Dữ liệu thật:
+%LOCALAPPDATA%\AN TU POS\data\antu_pos.db
+
+Backup:
+%LOCALAPPDATA%\AN TU POS\backups
+
+Log:
+%LOCALAPPDATA%\AN TU POS\logs
+
+Tài khoản mặc định:
+admin / admin123
+
+Việc cần làm sau khi cài:
+- Đổi mật khẩu admin.
+- Tạo backup đầu tiên.
+- Nhập sản phẩm thật.
+- Test bán hàng 1 đơn.
+- Test in hóa đơn/máy in.

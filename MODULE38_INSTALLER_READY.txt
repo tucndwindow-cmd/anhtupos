@@ -1,0 +1,20 @@
+MODULE 38 - BẢN CÀI DÙNG THẬT
+Version 2.0.38
+
+Đã làm:
+- Đồng bộ version 2.0.38 trong version.json, update_manifest_sample.json và installer.
+- Cập nhật build_release.bat tạo gói release đúng tên:
+  release\ANTU_POS_V2_Module38_v2.0.38.zip
+- Cập nhật installer Inno Setup tạo:
+  release\ANTU_POS_Setup_Module38_v2.0.38.exe
+- Cập nhật release_check.py để kiểm tra:
+  + File quan trọng
+  + Đồng bộ version
+  + Update config
+  + Đường dẫn dữ liệu AppData an toàn
+  + Build script/installer đúng Module 38
+  + Database mẫu integrity check
+  + Compile Python
+- Thêm HUONG_DAN_DONG_GOI_MODULE38.txt.
+- Thêm CHECKLIST_MODULE38_RELEASE.txt.
+- Không thay đổi dữ liệu bán hàng cũ.

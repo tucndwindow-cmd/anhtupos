@@ -1,0 +1,16 @@
+MODULE 43 - MODERN POS SALES UI
+Version 2.0.43
+
+Đại tu màn Bán hàng theo hướng POS thương mại:
+- Bố cục trái/phải rõ: sản phẩm bên trái, giỏ hàng bên phải.
+- Header riêng trong màn bán hàng.
+- Khung tìm kiếm + quét mã vạch được gom thành search panel.
+- Product card mới: icon, SKU, tên, giá, tồn kho, nút thêm rõ.
+- Grid sản phẩm tự đổi 2/3/4 cột theo chiều rộng.
+- Giỏ hàng mới dạng card trắng, số dòng và số lượng hiển thị ở đầu.
+- Khách hàng được hiển thị thành chip xanh.
+- Tổng thanh toán đưa vào summary strip nổi bật.
+- Nút Thanh toán lớn hơn, rõ hơn.
+- Checkout dialog và Payment success dialog chỉnh lại hiện đại, rõ chữ.
+- Giữ nguyên toàn bộ logic bán hàng, kiểm tồn, đơn vị quy đổi, in hóa đơn, cập nhật dashboard.
+- Không thay đổi database.

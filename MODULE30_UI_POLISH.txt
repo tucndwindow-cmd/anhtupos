@@ -1,0 +1,13 @@
+MODULE 30 - TINH CHỈNH GIAO DIỆN SAU MODULE 29
+
+Đã sửa:
+1. Bỏ các nút header chưa có chức năng thật: chuông thông báo và Admin.
+2. Header gọn hơn, không gây hiểu nhầm có chức năng chưa hoàn thiện.
+3. Cài đặt: chia nhóm nút Lưu/Backup/Xuất/Khôi phục thành 2 hàng.
+4. Cài đặt: cải thiện bảng danh sách backup để dễ đọc hơn.
+5. Đồng bộ version lên 2.0.30.
+
+Ghi chú an toàn:
+- Không thay đổi schema database.
+- Không xóa dữ liệu người dùng.
+- Dữ liệu thật vẫn nằm ở thư mục AppData theo nền tảng Module 18+.

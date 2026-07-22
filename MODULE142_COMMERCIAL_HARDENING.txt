@@ -1,0 +1,8 @@
+AN TU POS PROFESSIONAL V3.1.1 - MODULE 142
+
+- RSA-only for all newly issued commercial licenses.
+- Legacy ANTU2 keys remain validation-only for existing customers.
+- Hardware-derived Machine ID on new Windows installations.
+- Existing machine.id is preserved during upgrades to avoid deactivation.
+- No private key is packaged in the customer application.
+- Release checks no longer hard-code Module140.

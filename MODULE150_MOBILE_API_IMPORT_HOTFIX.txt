@@ -1,0 +1,9 @@
+ANTU POS Module150 - Mobile API Import Hotfix
+
+Fix:
+- Restore the app_data_dir() compatibility helper expected by mobile_server/pairing.py.
+- Keep PySide6, SQLite paths, licensing, updater, database layout and desktop code unchanged.
+- Fixes: ImportError: cannot import name 'app_data_dir' from 'core.paths'.
+
+Run:
+  py main.py

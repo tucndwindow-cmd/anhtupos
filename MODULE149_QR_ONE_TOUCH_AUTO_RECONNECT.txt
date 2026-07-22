@@ -1,0 +1,7 @@
+MODULE 149 - QR ONE TOUCH & AUTO RECONNECT
+
+- Giữ nguyên Desktop Module147 v3.1.6 và PySide6.
+- QR ghép nối một lần, hết hạn sau 5 phút.
+- Mỗi điện thoại nhận device token riêng.
+- Tự kiểm tra kết nối và kết nối lại khi Wi-Fi trở lại.
+- Danh sách thiết bị ghép nối lưu trong AppData của ANTU POS.

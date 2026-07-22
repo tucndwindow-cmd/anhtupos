@@ -1,0 +1,30 @@
+ANTU POS V3 - MODULE 129 - LICENSE DURATION HARDENING
+=====================================================
+
+1. License offline theo Machine ID với 3 gói:
+   - MONTHLY: 30 ngày từ lần kích hoạt đầu tiên.
+   - YEARLY: 365 ngày từ lần kích hoạt đầu tiên.
+   - LIFETIME: vĩnh viễn.
+
+2. Key mới có payload và chữ ký HMAC, không thể sửa gói hoặc Machine ID bằng cách chỉnh văn bản.
+
+3. Trạng thái kích hoạt lưu riêng tại AppData/AN TU POS/license/license_state.json:
+   - activated_at
+   - expires_at
+   - last_seen_at
+   - plan
+   - machine_id
+   - key_hash
+   - signature chống chỉnh sửa thủ công.
+
+4. Phát hiện chỉnh lùi ngày Windows vượt quá dung sai 6 giờ.
+
+5. Ghi file theo kiểu atomic để giảm nguy cơ hỏng license khi mất điện.
+
+6. Tương thích key FOREVER cũ để khách hàng hiện tại không bị khóa.
+
+7. key_generator.py cho phép chọn 1 tháng, 1 năm hoặc vĩnh viễn.
+
+Lưu ý bảo mật:
+- Đây là license hoàn toàn offline, phù hợp mục tiêu hiện tại.
+- HMAC ngăn sửa file/key thông thường nhưng không thể chống tuyệt đối người có khả năng dịch ngược chương trình.

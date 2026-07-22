@@ -1,0 +1,7 @@
+AN TU POS - MODULE 71
+Version 2.0.71
+
+- Giữ đơn và mở lại đơn đang giữ
+- Bán nợ / thanh toán một phần liên kết công nợ khách hàng
+- Phím tắt F2, F4, F8, Esc
+- Lưu đơn giữ theo JSON atomic trong AppData

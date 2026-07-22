@@ -1,0 +1,22 @@
+MODULE 57 - PREFLIGHT RELEASE
+Version 2.0.57
+
+Đã thêm:
+- tools/preflight_release.py
+- run_full_checks.bat mới, chạy toàn bộ kiểm tra trước khi build.
+- HUONG_DAN_KIEM_TRA_VA_BUILD_MODULE57.txt
+
+Preflight gồm:
+- release_check.py
+- ui_geometry_check.py
+- ui_table_regression_check.py
+- ui_text_geometry_check.py
+- business_smoke_test.py
+- ui_runtime_check.py nếu môi trường có PySide6
+
+Mục tiêu:
+- Chặn lỗi UI bị che chữ/cột trước khi build.
+- Chặn lỗi nghiệp vụ chính trước khi đóng gói.
+- Chuẩn bị source cho build_release.bat và build_installer.bat.
+
+Không thay đổi database hoặc logic nghiệp vụ.

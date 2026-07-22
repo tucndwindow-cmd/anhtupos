@@ -1,0 +1,8 @@
+MODULE 150 - REALTIME SYNC, PERFORMANCE & ANDROID COMMERCIAL RELEASE
+
+- Đồng bộ gần thời gian thực bằng revision polling nhẹ trong LAN.
+- Cache dashboard, sản phẩm và hóa đơn để mở nhanh.
+- Chỉ tải lại dữ liệu khi revision thay đổi.
+- Trạng thái online/offline rõ ràng, tự nối lại.
+- Giữ nguyên toàn bộ nghiệp vụ, database, license, updater và build Desktop v3.1.6.
+- Mobile version 3.1.6+31650.

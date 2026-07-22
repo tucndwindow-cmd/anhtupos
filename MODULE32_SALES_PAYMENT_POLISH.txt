@@ -1,0 +1,13 @@
+MODULE 32 - HOÀN THIỆN THANH TOÁN BÁN HÀNG
+
+Version: 2.0.32
+
+Nội dung:
+1. Sửa hộp thanh toán để dễ dùng tại quầy bán hàng.
+2. Thêm nút nhập nhanh tiền khách đưa.
+3. Kiểm tra giảm giá và tiền khách đưa trước khi lưu hóa đơn.
+4. Lưu chi tiết thanh toán vào bảng sales.
+5. Bổ sung migration an toàn cho DB cũ.
+6. Cập nhật mẫu in hóa đơn và màn hình chi tiết hóa đơn.
+
+Không thay đổi hoặc xóa dữ liệu cũ.

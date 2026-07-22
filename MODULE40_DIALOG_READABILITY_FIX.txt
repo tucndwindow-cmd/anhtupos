@@ -1,0 +1,25 @@
+MODULE 40 - SỬA CHỮ/NÚT MỜ TRONG TOÀN BỘ HỘP THOẠI
+Version 2.0.40
+
+Đã kiểm tra và sửa nhóm hộp thoại:
+- Đăng nhập
+- License
+- Cập nhật phần mềm
+- Thanh toán
+- Sản phẩm
+- Khách hàng
+- Nhà cung cấp
+- Kho hàng
+- Công nợ
+- Nhân viên
+- Mở ca / Đóng ca
+- Chi tiết hóa đơn / phiếu nhập
+
+Nội dung sửa:
+- Thêm style chung cho QDialog.
+- Label chuyển sang màu đậm #0F172A.
+- Ô nhập/combobox/spinbox/textbox dùng chữ đậm, viền rõ hơn.
+- Nút trong QDialogButtonBox như Lưu/Hủy/Lưu công nợ chuyển sang màu rõ, chữ trắng đậm.
+- Nút disabled có màu xám rõ thay vì trắng mờ.
+- Bổ sung apply_dialog_readability để các dialog tự áp lại style sau khi setStyleSheet riêng.
+- Không thay đổi database, không mất dữ liệu bán hàng.

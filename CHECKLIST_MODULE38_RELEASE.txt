@@ -1,0 +1,28 @@
+CHECKLIST MODULE 38 - TRUOC KHI DUNG THAT
+========================================
+
+[ ] Chay tools/release_check.py PASS
+[ ] Chay main.py bang Python PASS
+[ ] Build EXE bang build_release.bat PASS
+[ ] Cai bo cai bang build_installer.bat PASS
+[ ] Mo duoc AN TU POS tu shortcut Desktop
+[ ] Dang nhap admin/admin123 duoc
+[ ] Doi mat khau admin thanh cong
+[ ] Them san pham thanh cong
+[ ] Mo ca ban hang thanh cong
+[ ] Ban 1 hoa don tien mat thanh cong
+[ ] Ban 1 hoa don chuyen khoan thanh cong
+[ ] Ton kho bi tru dung
+[ ] Hoa don hien trong man hinh Hoa don
+[ ] Tong quan tu cap nhat
+[ ] Bao cao doanh thu hien dung
+[ ] Dong ca tinh dung tien mat du kien
+[ ] Backup thu cong thanh cong
+[ ] Khoi phuc backup test tren database test thanh cong
+[ ] Goi update khong xoa data AppData
+[ ] May in nhiet in hoa don duoc
+[ ] In tem ma vach/QR xuat PDF duoc
+
+GHI CHU:
+- Neu chua co may in, chi can test xuat PDF/in lai khi co thiet bi.
+- Neu dung du lieu that, luon backup truoc khi test chuc nang xoa/khoi phuc.

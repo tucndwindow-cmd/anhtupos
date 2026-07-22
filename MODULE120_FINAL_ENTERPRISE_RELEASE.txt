@@ -1,0 +1,6 @@
+AN TU POS Module120 - Final Enterprise Release
+- Nâng phiên bản chính thức lên 3.0.0.
+- Đồng bộ version, manifest, build release và installer.
+- Thêm final_release_check.bat và build_final_release.bat.
+- Bổ sung changelog, hướng dẫn phát hành và checklist nghiệm thu.
+- Không thay đổi nghiệp vụ ổn định của Module119.

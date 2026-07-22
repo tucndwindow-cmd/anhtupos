@@ -1,0 +1,23 @@
+ANTU POS MODULE 152 - GITHUB/CODEMAGIC ROOT FIX
+
+QUAN TRONG:
+1. Sau khi giai nen, KHONG tai ca thu muc boc ngoai len GitHub.
+2. Mo thu muc da giai nen, chon TOAN BO cac tep ben trong va tai len thu muc goc repository.
+3. Tren GitHub, trang dau repository phai nhin thay truc tiep:
+   codemagic.yaml
+   mobile_app/
+   main.py
+   .github/
+4. File codemagic.yaml phai nam cung cap voi mobile_app, khong nam trong thu muc con.
+5. Commit vao nhanh main, sau do vao Codemagic bam nut lam moi ben canh Select file workflow.
+
+Cau truc dung:
+repository-root/
+  codemagic.yaml
+  mobile_app/
+  mobile_server/
+  main.py
+  .github/
+
+Cau truc sai:
+repository-root/ANTU_POS_V3_Module152/codemagic.yaml

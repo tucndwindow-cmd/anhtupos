@@ -1,0 +1,22 @@
+MODULE 46 - FULL UI POLISH 2026
+Version 2.0.46
+
+Nâng cấp chi tiết giao diện theo hướng phần mềm thương mại 2026:
+- Thêm ui/modern_components.py để chuẩn bị component dùng chung.
+- Tăng độ đồng bộ toàn hệ thống: card, table, button, input, scrollbar, selection.
+- Polish các màn còn lại:
+  + Khách hàng
+  + Nhà cung cấp
+  + Công nợ
+  + Nhân viên
+  + Chốt ca
+  + In tem mã vạch
+  + Nhập hàng
+  + Lịch sử nhập
+  + Nhật ký hoạt động
+  + Tổng quan
+- Tiêu đề bỏ kiểu viết hoa/emoji quá nhiều, nhìn chuyên nghiệp hơn.
+- Bảng dữ liệu: row cao hơn, header hiện đại hơn, alternating row, selection rõ hơn.
+- Button: primary/success/danger/secondary đồng bộ.
+- Input: focus state rõ hơn, chữ đậm và dễ đọc hơn.
+- Không thêm chức năng mới, không thay đổi database.

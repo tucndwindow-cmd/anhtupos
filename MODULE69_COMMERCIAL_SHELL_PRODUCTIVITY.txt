@@ -1,0 +1,10 @@
+MODULE 69 - COMMERCIAL SHELL & PRODUCTIVITY
+Version 2.0.69
+
+- Bổ sung thanh trạng thái thống nhất ở cuối cửa sổ.
+- Hiển thị trang hiện tại, người dùng và phản hồi thao tác rõ ràng.
+- Có trạng thái đang tải khi chuyển trang để tránh cảm giác phần mềm bị treo.
+- Thông báo ngắn cho sao lưu tự động và kiểm tra cập nhật.
+- Phím tắt Alt+1..Alt+7 cho các chức năng chính.
+- Phím F5 làm mới trang hiện tại theo phương thức sẵn có của từng trang.
+- Không thay đổi schema database hoặc logic nghiệp vụ.

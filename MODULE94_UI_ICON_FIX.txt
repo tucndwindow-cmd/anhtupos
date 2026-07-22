@@ -1,0 +1,14 @@
+AN TU POS - MODULE 95 / v2.3.0
+
+1. Sửa nút "In lại" trong bảng Hóa đơn bị chìm/mất chữ:
+- Ép màu nền xanh, chữ trắng và viền rõ trực tiếp trên nút.
+- Tăng chiều rộng cột Thao tác lên 300 px.
+- Tăng chiều cao hàng lên 64 px, chuẩn hóa khoảng cách 3 nút.
+
+2. Sửa biểu tượng sau cài đặt:
+- Shortcut Desktop/Start Menu lấy icon trực tiếp từ AN TU POS.exe đã nhúng icon.
+- Chép app_icon.ico rõ ràng vào thư mục assets khi cài.
+- Xóa shortcut cũ trước khi tạo lại để tránh icon trắng từ bản trước.
+- Không cho chọn cài đặt không tạo biểu tượng.
+
+3. Phiên bản: 2.3.0

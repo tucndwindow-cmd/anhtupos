@@ -1,0 +1,9 @@
+AN TU POS Module108 - Sổ kế toán hộ kinh doanh
+- Cấu hình thông tin hộ/cá nhân kinh doanh.
+- Chọn mẫu S1a-HKD hoặc S2a-HKD.
+- Tự lấy doanh thu từ hóa đơn hoàn tất.
+- Tự trừ giá trị trả hàng.
+- Thêm/xóa dòng điều chỉnh thủ công.
+- Khóa/mở khóa kỳ.
+- Xuất Excel và PDF.
+- Cột thuế GTGT/TNCN chỉ là số dự kiến nội bộ; file xuất mẫu giữ các cột bắt buộc.

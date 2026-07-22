@@ -1,0 +1,9 @@
+AN TU POS PROFESSIONAL V3.1.3 - MODULE 144
+PERFORMANCE AND SCALE OPTIMIZATION
+
+- Cột search_name/search_sku/search_barcode được chuẩn hóa một lần.
+- Index riêng cho tìm kiếm sản phẩm và các truy vấn báo cáo thường dùng.
+- Tìm kiếm giữ thứ tự ưu tiên mã chính xác, mã bắt đầu, rồi tên gần đúng.
+- Có fallback an toàn cho database chưa áp dụng migration.
+- SQLite dùng cache 32 MB, temp_store MEMORY và mmap tối đa 256 MB khi hỗ trợ.
+- Bài kiểm thử Module 144 tạo 50.000 sản phẩm và đo tìm kiếm thực tế.

@@ -1,0 +1,14 @@
+AN TU POS - MODULE 70
+Version 2.0.72
+
+MỤC TIÊU
+Chuẩn hóa toàn bộ popup và form nhập liệu thành một hệ thống giao diện thống nhất, rõ ràng và phù hợp bản thương mại.
+
+ĐÃ HOÀN THIỆN
+- Tự chạy lại bước hoàn thiện giao diện sau khi dialog tạo đủ widget.
+- Đồng bộ chiều cao ô nhập, danh sách chọn, ô số và vùng ghi chú.
+- Đồng bộ khoảng cách layout, căn nhãn form và tự xuống dòng với nhãn dài.
+- Phân vai trò màu cho nút chính, phụ, hủy và nguy hiểm.
+- Tăng độ rõ focus, hover, pressed và disabled.
+- Hỗ trợ tốt hơn Windows display scaling 125%-150%.
+- Không thay đổi database và nghiệp vụ.

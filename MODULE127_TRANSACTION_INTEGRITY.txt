@@ -1,0 +1,26 @@
+AN TU POS Module127 - Transaction Integrity Hardening
+Base version: 3.1.0 / Module126
+
+MỤC TIÊU
+- Đảm bảo hoàn tất đơn hàng là một transaction nguyên tử.
+- Hóa đơn, chi tiết, tồn kho, thanh toán tách, khách hàng, điểm, ca bán hàng và công nợ phải cùng thành công hoặc cùng rollback.
+
+THAY ĐỔI CHÍNH
+1. database.create_sale hỗ trợ nhận kết nối SQLite bên ngoài.
+   - Khi được gọi độc lập: giữ nguyên hành vi commit/rollback cũ.
+   - Khi được gọi trong transaction lớn: không tự commit, rollback hoặc đóng kết nối.
+2. services.sales_service.create_invoice dùng BEGIN IMMEDIATE và một kết nối duy nhất.
+3. Bỏ các khối except/pass ở các bước nghiệp vụ quan trọng.
+4. Kiểm tra tổng payment_splits phải khớp tổng hóa đơn.
+5. Không cho bán công nợ nếu chưa chọn khách hàng.
+6. Ghi payment split, customer_id, điểm, cash_session_id và customer_debts trong cùng transaction.
+7. Đồng bộ cache khách hàng và audit log chỉ chạy sau khi commit; lỗi ở tác vụ phụ không làm hỏng hóa đơn đã hoàn tất.
+
+KIỂM THỬ ĐÃ CHẠY
+- Python compile: PASS.
+- tools/business_smoke_test.py: PASS.
+- Atomic rollback test: PASS (cố ý gây lỗi khi ghi payment split; hóa đơn không tồn tại và tồn kho được giữ nguyên).
+
+LƯU Ý
+- Đây là bản mã nguồn nâng cấp ổn định, chưa đổi metadata phát hành 3.1.0 và chưa build lại file Setup.
+- Nên kiểm thử giao diện bán hàng thực tế trước khi nâng version chính thức lên 3.0.6.

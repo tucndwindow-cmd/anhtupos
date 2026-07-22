@@ -1,0 +1,7 @@
+MODULE 64 - SETTINGS DANGER ZONE READABILITY
+
+- Thiết kế lại thẻ Khôi phục cài đặt gốc trong Cài đặt > Hỗ trợ kỹ thuật.
+- Nút dùng màu đỏ đậm, chữ trắng đậm, không còn mờ trên nền cảnh báo.
+- Căn nút giữa theo chiều dọc, tăng min-width/min-height và khoảng cách.
+- Thêm tiêu đề Khu vực nguy hiểm và mô tả rõ phần mềm sẽ tạo backup trước.
+- Không thay đổi logic an toàn dữ liệu hoặc tự động thực hiện reset.

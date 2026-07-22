@@ -1,0 +1,10 @@
+AN TU POS - MODULE 72
+Version 2.0.72
+
+TRẢ HÀNG VÀ HOÀN TIỀN AN TOÀN
+- Trả một phần hoặc toàn bộ theo từng dòng sản phẩm.
+- Chống trả vượt số lượng đã bán hoặc đã trả trước đó.
+- Tự hoàn tồn kho theo hệ số đơn vị bán.
+- Lưu phiếu trả hàng, phương thức hoàn tiền, lý do và người thực hiện.
+- Không xóa hoặc sửa hóa đơn gốc; cập nhật trạng thái partially_returned/returned.
+- Chỉ tài khoản Admin có quyền thực hiện.

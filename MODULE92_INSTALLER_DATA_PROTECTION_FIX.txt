@@ -1,0 +1,19 @@
+AN TU POS MODULE 92 - INSTALLER DATA PROTECTION FIX
+Version: 2.1.6
+
+Sửa vĩnh viễn các lỗi phát hiện trên Windows:
+- build_installer.bat dùng .venv\Scripts\python.exe.
+- AppId GUID escape đúng cú pháp Inno Setup.
+- Không phụ thuộc Vietnamese.isl.
+- GetSpaceOnDisk64 dùng đúng 3 tham số.
+- Installer không còn [Dirs] hoặc Registry DataDir trỏ vào LOCALAPPDATA.
+- Installer không tạo, đổi ACL, clean, ghi đè hay xóa thư mục dữ liệu.
+- Test mới băm SHA256 toàn bộ file dữ liệu trước/sau cài và sau gỡ.
+- PowerShell lưu UTF-8 BOM để tiếng Việt hiển thị đúng.
+
+Trước khi chạy test:
+1. Sao lưu trong AN TU POS.
+2. Sao chép thủ công %LOCALAPPDATA%\AN TU POS sang ổ khác.
+3. Build release, rồi build installer.
+4. Chạy:
+powershell -ExecutionPolicy Bypass -File tools\windows_installer_rc_test.ps1 -Installer "release\ANTU_POS_Setup_v2.1.6.exe"

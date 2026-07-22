@@ -1,0 +1,8 @@
+MODULE 133 - AUDIT LOG & UNDO FOUNDATION
+
+- Migration 020 tạo bảng undo_actions.
+- Hoàn tác chạy trong BEGIN IMMEDIATE và chỉ commit một lần.
+- Tác vụ hết hạn, đã hoàn tác hoặc xung đột sẽ bị từ chối.
+- Xóa tài khoản nhân viên tạo snapshot đầy đủ để khôi phục trong 24 giờ.
+- Mọi lần xóa và hoàn tác đều ghi activity_logs.
+- Không áp dụng undo cho hóa đơn đã hoàn tất nhằm bảo vệ sổ bán hàng; hóa đơn dùng quy trình hủy/trả hàng riêng.

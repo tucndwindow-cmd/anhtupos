@@ -1,0 +1,14 @@
+MODULE 37 - CHỐT CA BÁN HÀNG
+Version 2.0.37
+
+Đã thêm:
+- Màn hình Chốt ca trên sidebar.
+- Mở ca với tiền mặt đầu ca và ghi chú.
+- Tự gắn hóa đơn bán hàng vào ca đang mở của nhân viên.
+- Theo dõi số hóa đơn, doanh thu ca, tiền mặt, chuyển khoản/thẻ.
+- Đóng ca với tiền mặt thực tế bàn giao.
+- Tự tính tiền mặt dự kiến cuối ca = tiền đầu ca + tiền mặt bán trong ca.
+- Tự báo lệch quỹ = tiền thực tế - tiền dự kiến.
+- Lưu lịch sử các ca bán hàng.
+- Nhân viên bán hàng, kho và Admin đều xem được Chốt ca; mỗi nhân viên chỉ mở 1 ca đang chạy.
+- Migration 007 an toàn, chỉ thêm bảng/cột mới, không xóa dữ liệu cũ.

@@ -1,0 +1,7 @@
+AN TU POS MODULE 83 - COMMERCIAL UI POLISH
+
+- Đồng bộ typography, spacing, form, button, table và dialog.
+- Tăng độ rõ chữ/nút và khả năng hiển thị Windows 100%-150%.
+- Nhãn dài tự xuống dòng; nút tự có chiều rộng tối thiểu theo nội dung.
+- Thêm tools/ui_commercial_audit.py để ngăn hồi quy giao diện.
+- Không thay đổi dữ liệu và nghiệp vụ.

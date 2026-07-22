@@ -1,0 +1,7 @@
+MODULE 62 - NHẬP/XUẤT SẢN PHẨM VÀ SỬA NÚT THAO TÁC
+
+- Nhập .xlsx, .xlsm, .csv.
+- Nhận diện cột phổ biến: Tên hàng hóa, Mã hàng, Mã vạch, Nhóm hàng, Giá vốn, Giá bán, Tồn kho...
+- Hỗ trợ cập nhật hoặc bỏ qua dữ liệu trùng.
+- Xuất Excel và tạo file mẫu.
+- Sửa kích thước/căn lề nút Sửa, Xóa, Trả nợ, Lịch sử.

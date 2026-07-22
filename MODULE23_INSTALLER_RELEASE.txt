@@ -1,0 +1,19 @@
+MODULE 23 - BO CAI WINDOWS VA DONG GOI RELEASE
+==============================================
+
+Da bo sung:
+- assets/app_icon.ico va assets/app_icon.png cho AN TU POS.
+- Gan icon ung dung trong core/app.py.
+- ANTU_POS.spec de PyInstaller dong goi thanh dist/AN TU POS/AN TU POS.exe.
+- build_release.bat de tu tao moi truong, cai requirements va build EXE.
+- installer/ANTU_POS_Setup.iss cho Inno Setup 6.
+- build_installer.bat de tao bo cai Windows.
+- tools/make_update_manifest.py de tao update_manifest.json kem SHA256.
+- HUONG_DAN_DONG_GOI_VA_UPDATE.txt huong dan build, tao bo cai va phat hanh update.
+
+Nguyen tac an toan du lieu van giu nguyen:
+- Database that: %LOCALAPPDATA%/AN TU POS/data/antu_pos.db
+- License: %LOCALAPPDATA%/AN TU POS/license
+- Backup: %LOCALAPPDATA%/AN TU POS/backups
+- Log update: %LOCALAPPDATA%/AN TU POS/logs
+- Bo cai va updater khong xoa cac thu muc du lieu nay.
