@@ -1,0 +1,22 @@
+{
+  "python": {
+    "ok": true,
+    "detail": "3.14.5"
+  },
+  "compile": {
+    "ok": true,
+    "detail": "compileall"
+  },
+  "database": {
+    "ok": true,
+    "detail": "quick_check=ok; foreign_key_errors=0"
+  },
+  "mobile_imports": {
+    "ok": true,
+    "detail": "mobile files present"
+  },
+  "mobile_port": {
+    "ok": true,
+    "detail": "port=8765; available"
+  }
+}

@@ -1,0 +1,7 @@
+1. Sao chép toàn bộ nội dung Module154 vào repository GitHub hiện tại.
+2. Giữ nguyên thư mục .git của repository hiện tại.
+3. Commit: Module154 Android distribution optimization
+4. Push origin.
+5. Trong Codemagic chạy workflow: ANTU POS Android Distribution 154.
+6. Khi build xong, tải file ARM64 để cài trên điện thoại Android hiện đại.
+7. Nếu ARM64 không cài được, dùng file UNIVERSAL.

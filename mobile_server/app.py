@@ -5,12 +5,12 @@ import json
 import threading
 from pathlib import Path
 from typing import Optional
-from fastapi import FastAPI, Header, HTTPException, Depends
+from fastapi import FastAPI, Header, HTTPException, Depends, Request
 from pydantic import BaseModel, Field
 from services import sales_service, dashboard_service
 from services.auth_service import login
 from .security import load_config
-from .pairing import consume_pair_code, validate_device_token, list_devices
+from .pairing import consume_pair_code, validate_device_token
 from core.paths import app_data_dir
 
 CONFIG=load_config()
@@ -32,19 +32,25 @@ def _save_checkout_results(data: dict) -> None:
 app=FastAPI(title='AN TU POS Mobile API', version='3.1.6', docs_url=None, redoc_url=None)
 
 
-def require_token(x_antu_token: str = Header(default='')):
+def require_token(request: Request, x_antu_token: str = Header(default='')):
     if not CONFIG.get('enabled', True):
         raise HTTPException(503, 'Kết nối điện thoại đang tắt')
-    # Tương thích Mobile cũ + token riêng từ Module149.
     legacy = str(CONFIG.get('api_token', ''))
-    if not x_antu_token or not (x_antu_token == legacy or validate_device_token(x_antu_token)):
-        raise HTTPException(401, 'Thiết bị chưa được ghép nối hoặc quyền kết nối đã hết hiệu lực')
-    return True
+    allow_legacy = bool(CONFIG.get('allow_legacy_token', False))
+    if allow_legacy and x_antu_token and x_antu_token == legacy:
+        return {'legacy': True, 'name': 'Legacy device'}
+    device = validate_device_token(x_antu_token, request.client.host if request.client else '')
+    if not device:
+        raise HTTPException(401, 'Thiết bị chưa được ghép nối hoặc đã bị thu hồi quyền truy cập')
+    return device
 
 
 class PairBody(BaseModel):
     code: str
     device_name: str = 'ANTU POS Android'
+    device_id: str = ''
+    platform: str = 'Android'
+    app_version: str = ''
 
 class LoginBody(BaseModel):
     username: str
@@ -94,21 +100,32 @@ def health():
     return {'ok': True, 'name':'AN TU POS', 'api_version':'3.1.6', 'protocol':2, 'revision':_revision()}
 
 @app.post('/api/v1/pair')
-def pair(body: PairBody):
+def pair(body: PairBody, request: Request):
     if not CONFIG.get('enabled', True):
         raise HTTPException(503, 'Kết nối điện thoại đang tắt')
-    token=consume_pair_code(body.code, body.device_name)
+    token, reason=consume_pair_code(
+        body.code, body.device_name,
+        device_id=body.device_id, platform=body.platform, app_version=body.app_version,
+        remote_ip=request.client.host if request.client else '',
+        max_devices=int(CONFIG.get('max_devices', 5)),
+    )
     if not token:
-        raise HTTPException(401, 'Mã QR không hợp lệ, đã dùng hoặc đã hết hạn. Hãy tạo mã QR mới trên máy tính.')
-    return {'ok': True, 'paired': True, 'name': 'AN TU POS', 'api_version': '3.1.6', 'device_token':token}
+        messages={
+            'expired':'Mã QR đã hết hạn. Hãy tạo mã mới trên máy tính.',
+            'rate_limited':'Quét sai quá nhiều lần. Hãy chờ 1 phút rồi thử lại.',
+            'device_limit':'Đã đạt giới hạn thiết bị. Hãy mở Quản lý thiết bị trên Desktop để thu hồi thiết bị cũ.',
+        }
+        raise HTTPException(401 if reason != 'device_limit' else 409, messages.get(reason, 'Mã QR không hợp lệ hoặc đã được sử dụng.'))
+    return {'ok': True, 'paired': True, 'name': 'AN TU POS', 'api_version': '3.1.6', 'protocol':3, 'device_token':token}
 
 @app.get('/api/v1/sync/status')
-def sync_status(_: bool=Depends(require_token)):
-    return {'ok':True, 'revision':_revision(), 'server_time':int(time.time())}
+def sync_status(device: dict=Depends(require_token)):
+    return {'ok':True, 'revision':_revision(), 'server_time':int(time.time()), 'device': {'id':device.get('id',''), 'name':device.get('name','')}}
 
-@app.get('/api/v1/devices')
-def devices(_: bool=Depends(require_token)):
-    return {'items':list_devices()}
+@app.get('/api/v1/device/me')
+def device_me(device: dict=Depends(require_token)):
+    return {'ok': True, 'device': device}
+
 
 @app.post('/auth/login')
 def auth_login(body: LoginBody, _: bool=Depends(require_token)):

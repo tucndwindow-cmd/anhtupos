@@ -1,0 +1,13 @@
+MODULE155 - ANDROID SIGNING & SECRET HYGIENE
+Version: 3.1.6 / build base 31655
+
+- Them workflow beta de test noi bo.
+- Them workflow commercial signed dung Codemagic keystore reference antu_pos_release.
+- Gradle Kotlin DSL duoc patch tu dong de dung CM_KEYSTORE_PATH va cac bien ky cua Codemagic.
+- Xac minh chu ky APK bang apksigner va AAB bang jarsigner truoc khi publish artifact.
+- Xuat APK universal, ARM64, ARM32, x86_64 va AAB signed.
+- Loai bo API token cu khoi goi ma nguon; token moi duoc tao o lan chay dau.
+- Them .gitignore cho keystore va key.properties.
+- Them cong cu Windows tao keystore va huong dan sao luu.
+
+Luu y: Goi ma nguon KHONG chua keystore va mat khau. Nguoi so huu phai tu tao va upload vao Codemagic.

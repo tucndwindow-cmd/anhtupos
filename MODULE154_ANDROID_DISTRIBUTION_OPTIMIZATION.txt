@@ -1,0 +1,21 @@
+ANTU POS V3 - MODULE 154
+ANDROID DISTRIBUTION OPTIMIZATION - KEEP DESKTOP 3.1.6
+
+Mục tiêu
+- Giữ nguyên Desktop PySide6, SQLite và Mobile API.
+- Build một APK Universal dễ cài trên mọi máy Android phổ biến.
+- Build APK riêng theo kiến trúc CPU để giảm dung lượng tải xuống.
+- Build AAB dành cho Google Play.
+- Xuất tên file rõ phiên bản, build number và loại thiết bị.
+- Tạo SHA256SUMS.txt và release_info.json để kiểm tra phát hành.
+
+File nên dùng
+- Điện thoại Android đời mới (đa số máy Samsung/Xiaomi/Oppo/Vivo): *_ARM64.apk
+- Không rõ kiến trúc máy: *_UNIVERSAL.apk
+- Máy Android rất cũ 32-bit: *_ARM32.apk
+- Giả lập Android x86_64: *_X86_64.apk
+- Đăng Google Play: *_PLAYSTORE.aab
+
+Lưu ý chữ ký
+- Module này tiếp tục dùng cơ chế ký release hiện có của dự án/Codemagic.
+- Trước khi phát hành thương mại công khai cần cấu hình keystore riêng và giữ keystore an toàn.

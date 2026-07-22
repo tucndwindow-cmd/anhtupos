@@ -1,0 +1,23 @@
+MODULE157 - STABLE WINDOWS + ANDROID
+Version Desktop: 3.1.6
+Version Android: 3.1.6+31657
+
+NANG CAP THUC TE
+1. Desktop chi cho phep mot tien trinh AN TU POS chay cung luc tren Windows.
+2. Truoc khi mo giao dien, phan mem chay PRAGMA quick_check va tao backup SQLite bang Backup API.
+3. Loi chua xu ly duoc ghi vao AppData\Local\AN TU POS\logs\crash_*.log.
+4. Bao cao khoi dong luu tai AppData\Local\AN TU POS\logs\last_startup_report.json.
+5. Android GET tu thu lai 3 lan khi Wi-Fi chap chon.
+6. Android POST checkout thu lai 2 lan; client_request_id tren Desktop ngan tao hoa don trung.
+7. Van giu cache san pham, dashboard, hoa don va hang doi thanh toan ngoai tuyen.
+8. Codemagic Beta/Commercial Signed da tang len Module157.
+
+KIEM TRA TREN WINDOWS
+- Chay KIEM_TRA_ON_DINH_WINDOWS_ANDROID.bat.
+- Neu tat ca [OK], chay CHAY_ANTU_POS_ON_DINH.bat.
+- Chay START_MOBILE_SERVER.bat va quet QR tren Android.
+
+LUU Y NGHIEM THU
+Ban nay da duoc kiem tra cau truc va bien dich Python trong moi truong tao goi. Viec in hoa don,
+firewall, Wi-Fi, camera QR va APK can duoc thu tren may Windows/Android that cua ban vi moi truong
+hien tai khong the mo giao dien Windows hay cai APK truc tiep.

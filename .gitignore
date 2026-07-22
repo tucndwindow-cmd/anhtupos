@@ -14,3 +14,11 @@ mobile_app/android/local.properties
 mobile_app/ios/Pods/
 .idea/
 .vscode/
+
+# Android release signing secrets
+*.jks
+*.keystore
+**/key.properties
+
+# Runtime-generated mobile credentials
+mobile_server/mobile_config.local.json

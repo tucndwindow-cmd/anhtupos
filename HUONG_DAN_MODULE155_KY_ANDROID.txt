@@ -1,0 +1,13 @@
+ANTU POS MODULE155 - KY APK/AAB THUONG MAI
+
+1. Chay TAO_KEYSTORE_ANDROID.bat tren may Windows.
+2. Ghi lai 3 thong tin: mat khau keystore, alias antu_pos_release, mat khau key.
+3. Sao luu antu_pos_release.jks it nhat 2 noi an toan. Mat file nay se khong the cap nhat app cu.
+4. Vao Codemagic > Team settings > codemagic.yaml settings > Code signing identities > Android keystores.
+5. Upload antu_pos_release.jks va dat Reference name CHINH XAC: antu_pos_release
+6. Nhap dung keystore password, key alias, key password.
+7. Chay workflow: ANTU POS Android Commercial Signed 155
+8. De cai thu noi bo khi chua co keystore, dung workflow: ANTU POS Android Beta 155
+
+KHONG commit file .jks, .keystore, key.properties hoac mat khau len GitHub.
+Sau khi co ban signed dau tien, tat ca ban cap nhat ve sau phai dung dung keystore nay.

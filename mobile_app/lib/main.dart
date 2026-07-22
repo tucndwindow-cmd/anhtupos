@@ -10,7 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() => runApp(const AntuMobile());
 
-const appVersion = '3.1.6-mobile.52';
+const appVersion = '3.1.6-mobile.57';
 const brand = Color(0xFF0F5CBD);
 const navy = Color(0xFF0B1F3A);
 const canvas = Color(0xFFF3F6FB);
@@ -62,23 +62,40 @@ class ApiClient {
   }
 
   Future<dynamic> get(String path, [Map<String, String>? query, Duration timeout = const Duration(seconds: 12)]) async {
-    try {
-      return decode(await http.get(uri(path, query), headers: headers).timeout(timeout));
-    } on TimeoutException {
-      throw const ApiException('Không nhận được phản hồi. Kiểm tra Wi-Fi và ANTU POS trên máy tính.');
-    } on http.ClientException catch (e) {
-      throw ApiException('Không thể truy cập máy tính: ${e.message}');
+    Object? lastError;
+    for (var attempt = 0; attempt < 3; attempt++) {
+      try {
+        return decode(await http.get(uri(path, query), headers: headers).timeout(timeout));
+      } on TimeoutException catch (e) {
+        lastError = e;
+      } on http.ClientException catch (e) {
+        lastError = e;
+      }
+      if (attempt < 2) await Future.delayed(Duration(milliseconds: 350 * (attempt + 1)));
     }
+    if (lastError is http.ClientException) {
+      throw ApiException('Không thể truy cập máy tính: ${lastError.message}');
+    }
+    throw const ApiException('Không nhận được phản hồi. Kiểm tra Wi-Fi và ANTU POS trên máy tính.');
   }
 
   Future<dynamic> post(String path, Map<String, dynamic> body) async {
-    try {
-      return decode(await http.post(uri(path), headers: headers, body: jsonEncode(body)).timeout(const Duration(seconds: 20)));
-    } on TimeoutException {
-      throw const ApiException('Máy tính phản hồi quá chậm.');
-    } on http.ClientException catch (e) {
-      throw ApiException('Không thể truy cập máy tính: ${e.message}');
+    Object? lastError;
+    // POST checkout an toàn để thử lại vì Desktop dùng client_request_id chống tạo trùng hóa đơn.
+    for (var attempt = 0; attempt < 2; attempt++) {
+      try {
+        return decode(await http.post(uri(path), headers: headers, body: jsonEncode(body)).timeout(const Duration(seconds: 20)));
+      } on TimeoutException catch (e) {
+        lastError = e;
+      } on http.ClientException catch (e) {
+        lastError = e;
+      }
+      if (attempt == 0) await Future.delayed(const Duration(milliseconds: 500));
     }
+    if (lastError is http.ClientException) {
+      throw ApiException('Không thể truy cập máy tính: ${lastError.message}');
+    }
+    throw const ApiException('Máy tính phản hồi quá chậm. Đơn hàng được giữ trong hàng đợi ngoại tuyến.');
   }
 }
 
@@ -277,9 +294,20 @@ class _ConnectPageState extends State<ConnectPage> {
       final publicApi = ApiClient(normalizedHost, '');
       final health = await publicApi.get('/health', null, const Duration(seconds: 6));
       if (mounted) setState(() => message = 'Đã tìm thấy ${health['name'] ?? 'ANTU POS'}. Đang ghép nối...');
-      final pairResult = Map<String, dynamic>.from(await publicApi.post('/api/v1/pair', {'code': connectionToken, 'device_name': 'ANTU POS Android'}));
-      final deviceToken = '${pairResult['device_token'] ?? connectionToken}';
       final prefs = await SharedPreferences.getInstance();
+      var deviceId = prefs.getString('device_id') ?? '';
+      if (deviceId.isEmpty) {
+        deviceId = '${DateTime.now().microsecondsSinceEpoch}-${Random.secure().nextInt(1 << 31)}';
+        await prefs.setString('device_id', deviceId);
+      }
+      final pairResult = Map<String, dynamic>.from(await publicApi.post('/api/v1/pair', {
+        'code': connectionToken,
+        'device_name': 'ANTU POS Android',
+        'device_id': deviceId,
+        'platform': 'Android',
+        'app_version': appVersion,
+      }));
+      final deviceToken = '${pairResult['device_token'] ?? connectionToken}';
       await prefs.setString('host', normalizedHost);
       await prefs.setString('token', deviceToken);
       if (!mounted) return;

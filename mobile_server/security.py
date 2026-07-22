@@ -11,6 +11,8 @@ def load_config():
     data.setdefault("enabled", True)
     data.setdefault("host", "0.0.0.0")
     data.setdefault("port", 8765)
+    data.setdefault("max_devices", 5)
+    data.setdefault("allow_legacy_token", False)
     # api_token chỉ giữ để tương thích các bản Mobile cũ. Module149+ dùng device token riêng.
     if not data.get("api_token") or data.get("api_token") == "CHANGE_ON_FIRST_RUN":
         data["api_token"]=secrets.token_urlsafe(24)

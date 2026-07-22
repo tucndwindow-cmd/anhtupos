@@ -1,0 +1,19 @@
+ANTU POS V3 - MODULE156
+QUẢN LÝ THIẾT BỊ VÀ BẢO MẬT QR
+
+Đã bổ sung:
+- Mã QR một lần, hết hạn sau 5 phút.
+- Giới hạn mặc định 5 thiết bị đang hoạt động.
+- Chống thử mã QR liên tục: tối đa 8 lần/phút/IP.
+- Token riêng cho từng thiết bị; token cũ không còn dùng mặc định.
+- Ghi nhận device_id, phiên bản ứng dụng, IP và lần hoạt động gần nhất.
+- Ghép lại cùng thiết bị sẽ tự thay token cũ, không chiếm thêm suất.
+- Công cụ QUAN_LY_THIET_BI_MOBILE.bat để thu hồi, khôi phục hoặc xóa thiết bị.
+- Nhật ký bảo mật tại AppData/Local/AN TU POS/mobile_pairing_audit.jsonl.
+
+Cách thử:
+1. Chạy py main.py và START_MOBILE_SERVER.bat.
+2. Chạy XEM_QR_KET_NOI_DIEN_THOAI.bat.
+3. Quét QR bằng Android Module156.
+4. Chạy QUAN_LY_THIET_BI_MOBILE.bat để xem thiết bị.
+5. Chọn Thu hồi, sau đó ứng dụng điện thoại sẽ nhận lỗi quyền truy cập và phải ghép lại.

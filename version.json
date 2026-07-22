@@ -1,17 +1,17 @@
 {
   "name": "AN TU POS Professional",
   "version": "3.1.6",
-  "release": "Customer Debt Detail Excel Export 3.1.6",
-  "module": "Module147",
+  "release": "Stable Windows + Android 3.1.6",
+  "module": "Module157",
   "release_name": "AN TU POS Professional 3.1.6",
   "notes": [
-    "Xuất sổ công nợ chi tiết theo từng khách hàng và khoảng thời gian",
-    "Tính nợ đầu kỳ, phát sinh ghi nợ, ghi có và nợ cuối kỳ",
-    "Hiển thị chi tiết sản phẩm dưới từng hóa đơn bán hàng",
-    "Bố cục Excel chuyên nghiệp tương tự mẫu theo dõi công nợ người dùng cung cấp",
-    "Bổ sung nút Xuất công nợ chi tiết trong tab Khách hàng nợ"
+    "Ngăn mở trùng nhiều tiến trình Desktop để giảm SQLite lock",
+    "Kiểm tra nhanh database và sao lưu an toàn trước khi mở ứng dụng",
+    "Ghi crash log và startup report trong AppData",
+    "Android tự thử kết nối lại khi Wi-Fi chập chờn và giữ hàng đợi ngoại tuyến",
+    "Bổ sung bộ kiểm tra ổn định Desktop, database và Mobile Server"
   ],
   "mobile_api_version": "3.1.6",
-  "mobile_app_version": "3.1.6+31601",
-  "mobile_module": "Module148"
+  "mobile_app_version": "3.1.6+31657",
+  "mobile_module": "Module157"
 }

@@ -1,58 +1,123 @@
 workflows:
-  antu-pos-android:
-    name: ANTU POS Android Commercial
+  antu-pos-android-beta:
+    name: ANTU POS Android Beta 157
     instance_type: mac_mini_m2
-    max_build_duration: 30
-
+    max_build_duration: 60
     environment:
       flutter: stable
       java: 17
-
     working_directory: mobile_app
-
-    triggering:
-      events:
-        - push
-      branch_patterns:
-        - pattern: main
-          include: true
-          source: true
-
     scripts:
-      - name: Create Android platform when missing
+      - name: Create Android platform
         script: |
           if [ ! -d "android" ]; then
             flutter create --platforms=android --org vn.antupos --project-name antu_pos_mobile .
           fi
-
+          python3 android_patch.py
       - name: Install packages
         script: flutter pub get
-
-      - name: Analyze source
-        script: flutter analyze --no-fatal-infos
-
-      - name: Run tests
-        script: flutter test
-
-      - name: Build release APK
-        script: flutter build apk --release
-
-      - name: Verify and export APK
+      - name: Analyze and test
         script: |
-          APK_PATH="build/app/outputs/flutter-apk/app-release.apk"
-          echo "Checking APK at: $APK_PATH"
-          ls -lah build/app/outputs/flutter-apk/ || true
-
-          if [ ! -f "$APK_PATH" ]; then
-            echo "ERROR: APK was not found."
-            exit 1
-          fi
-
+          flutter analyze --no-fatal-infos
+          flutter test
+      - name: Prepare beta version
+        script: |
+          VERSION_NAME="3.1.6"
+          BUILD_NUMBER=$((31657000 + CM_BUILD_NUMBER))
+          echo "VERSION_NAME=$VERSION_NAME" >> "$CM_ENV"
+          echo "BUILD_NUMBER=$BUILD_NUMBER" >> "$CM_ENV"
+      - name: Build beta APK
+        script: |
+          # Flutter's generated debug signing remains suitable for internal testing only.
+          flutter build apk --release --build-name="$VERSION_NAME" --build-number="$BUILD_NUMBER"
+      - name: Export beta APK
+        script: |
           mkdir -p "$CM_EXPORT_DIR"
-          cp "$APK_PATH" "$CM_EXPORT_DIR/ANTU_POS_v3.1.6_build31652.apk"
-          echo "APK copied to CM_EXPORT_DIR:"
-          ls -lah "$CM_EXPORT_DIR"
-
+          cp build/app/outputs/flutter-apk/app-release.apk \
+            "$CM_EXPORT_DIR/ANTU_POS_v${VERSION_NAME}_build${BUILD_NUMBER}_BETA.apk"
     artifacts:
       - $CM_EXPORT_DIR/**
-      - build/app/outputs/flutter-apk/*.apk
+
+  antu-pos-android-commercial-signed:
+    name: ANTU POS Android Commercial Signed 157
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      flutter: stable
+      java: 17
+      android_signing:
+        - antu_pos_release
+    working_directory: mobile_app
+    scripts:
+      - name: Validate signing identity
+        script: |
+          set -e
+          for VAR in CM_KEYSTORE_PATH CM_KEYSTORE_PASSWORD CM_KEY_ALIAS CM_KEY_PASSWORD; do
+            eval "VALUE=\${$VAR:-}"
+            test -n "$VALUE" || { echo "ERROR: Missing $VAR. Upload keystore reference antu_pos_release in Codemagic."; exit 1; }
+          done
+          test -f "$CM_KEYSTORE_PATH" || { echo "ERROR: Keystore file not found"; exit 1; }
+          echo "Signing identity is available."
+      - name: Create Android platform
+        script: |
+          if [ ! -d "android" ]; then
+            flutter create --platforms=android --org vn.antupos --project-name antu_pos_mobile .
+          fi
+          python3 android_patch.py
+      - name: Install packages
+        script: flutter pub get
+      - name: Analyze and test
+        script: |
+          flutter analyze --no-fatal-infos
+          flutter test
+      - name: Prepare commercial version
+        script: |
+          VERSION_NAME="3.1.6"
+          BUILD_NUMBER=$((31657000 + CM_BUILD_NUMBER))
+          echo "VERSION_NAME=$VERSION_NAME" >> "$CM_ENV"
+          echo "BUILD_NUMBER=$BUILD_NUMBER" >> "$CM_ENV"
+      - name: Build signed APKs and AAB
+        script: |
+          flutter build apk --release --build-name="$VERSION_NAME" --build-number="$BUILD_NUMBER"
+          flutter build apk --release --split-per-abi --build-name="$VERSION_NAME" --build-number="$BUILD_NUMBER"
+          flutter build appbundle --release --build-name="$VERSION_NAME" --build-number="$BUILD_NUMBER"
+      - name: Verify signatures and export
+        script: |
+          set -e
+          UNIVERSAL="build/app/outputs/flutter-apk/app-release.apk"
+          ARM64="build/app/outputs/flutter-apk/app-arm64-v8a-release.apk"
+          ARM32="build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk"
+          X64="build/app/outputs/flutter-apk/app-x86_64-release.apk"
+          AAB="build/app/outputs/bundle/release/app-release.aab"
+          for FILE in "$UNIVERSAL" "$ARM64" "$ARM32" "$X64" "$AAB"; do
+            test -f "$FILE" || { echo "ERROR: Missing $FILE"; exit 1; }
+          done
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)
+          test -n "$APKSIGNER" || { echo "ERROR: apksigner not found"; exit 1; }
+          "$APKSIGNER" verify --verbose --print-certs "$UNIVERSAL"
+          jarsigner -verify -verbose -certs "$AAB" >/dev/null
+          mkdir -p "$CM_EXPORT_DIR"
+          cp "$UNIVERSAL" "$CM_EXPORT_DIR/ANTU_POS_v${VERSION_NAME}_build${BUILD_NUMBER}_UNIVERSAL_SIGNED.apk"
+          cp "$ARM64" "$CM_EXPORT_DIR/ANTU_POS_v${VERSION_NAME}_build${BUILD_NUMBER}_ARM64_SIGNED.apk"
+          cp "$ARM32" "$CM_EXPORT_DIR/ANTU_POS_v${VERSION_NAME}_build${BUILD_NUMBER}_ARM32_SIGNED.apk"
+          cp "$X64" "$CM_EXPORT_DIR/ANTU_POS_v${VERSION_NAME}_build${BUILD_NUMBER}_X86_64_SIGNED.apk"
+          cp "$AAB" "$CM_EXPORT_DIR/ANTU_POS_v${VERSION_NAME}_build${BUILD_NUMBER}_PLAYSTORE_SIGNED.aab"
+          cd "$CM_EXPORT_DIR"
+          shasum -a 256 ANTU_POS_* > SHA256SUMS.txt
+          cat > release_info.json <<EOF
+          {
+            "app": "ANTU POS Mobile",
+            "version_name": "$VERSION_NAME",
+            "version_code": $BUILD_NUMBER,
+            "module": 157,
+            "signed": true,
+            "keystore_reference": "antu_pos_release",
+            "recommended_direct_install": "ANTU_POS_v${VERSION_NAME}_build${BUILD_NUMBER}_ARM64_SIGNED.apk",
+            "fallback_install": "ANTU_POS_v${VERSION_NAME}_build${BUILD_NUMBER}_UNIVERSAL_SIGNED.apk",
+            "google_play": "ANTU_POS_v${VERSION_NAME}_build${BUILD_NUMBER}_PLAYSTORE_SIGNED.aab",
+            "commit": "$CM_COMMIT",
+            "build_id": "$CM_BUILD_ID"
+          }
+          EOF
+    artifacts:
+      - $CM_EXPORT_DIR/**

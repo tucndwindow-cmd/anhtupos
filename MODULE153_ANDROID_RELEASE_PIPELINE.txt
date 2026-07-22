@@ -1,0 +1,24 @@
+ANTU POS V3 - MODULE 153
+ANDROID RELEASE PIPELINE - GIỮ NGUYÊN DESKTOP 3.1.6
+
+NÂNG CẤP
+1. Codemagic build đồng thời APK và AAB.
+2. VersionCode tự tăng theo công thức 31653000 + CM_BUILD_NUMBER.
+3. Artifact có tên rõ ràng:
+   - ANTU_POS_v3.1.6_build<versionCode>.apk
+   - ANTU_POS_v3.1.6_build<versionCode>.aab
+4. Sinh SHA256SUMS.txt để kiểm tra tính toàn vẹn.
+5. Sinh release_info.json chứa phiên bản, commit và build ID.
+6. Giữ nguyên Desktop PySide6, SQLite và Mobile API hiện có.
+
+CÁCH DÙNG
+- Thay toàn bộ mã nguồn repository bằng nội dung Module153.
+- Commit và Push lên nhánh main.
+- Trong Codemagic chạy workflow "ANTU POS Android Release 153".
+- Sau khi hoàn tất, tải file APK trong Artifacts để cài trực tiếp.
+- File AAB dùng để tải lên Google Play Console.
+
+LƯU Ý KÝ THƯƠNG MẠI
+Bản build hiện tại tiếp tục sử dụng cơ chế ký mà dự án Flutter/Codemagic đang có.
+Trước khi phát hành Google Play chính thức, cần tạo keystore riêng và lưu an toàn.
+Không được thay keystore giữa các phiên bản vì Android sẽ không cho cài đè/cập nhật.
