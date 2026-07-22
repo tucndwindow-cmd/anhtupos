@@ -1,7 +1,7 @@
 name: antu_pos_mobile
 description: AN TU POS Mobile for Android and iPhone over local Wi-Fi
 publish_to: none
-version: 3.1.6+31659
+version: 3.1.6+31660
 environment:
   sdk: '>=3.3.0 <4.0.0'
 dependencies:

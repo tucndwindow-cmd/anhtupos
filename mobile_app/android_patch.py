@@ -7,6 +7,7 @@ text = manifest.read_text(encoding="utf-8")
 permissions = [
     '<uses-permission android:name="android.permission.INTERNET" />',
     '<uses-permission android:name="android.permission.CAMERA" />',
+    '<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />',
 ]
 opening = re.search(r'<manifest\b[^>]*>', text, flags=re.DOTALL)
 if not opening:
@@ -17,6 +18,15 @@ if missing:
     text = text[:opening.end()] + insertion + text[opening.end():]
 if 'android:usesCleartextTraffic=' not in text:
     text = re.sub(r'<application\b', '<application android:usesCleartextTraffic="true"', text, count=1)
+features = [
+    '<uses-feature android:name="android.hardware.camera" android:required="false" />',
+    '<uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />',
+]
+missing_features = [feature for feature in features if feature not in text]
+if missing_features:
+    insertion = "\n    " + "\n    ".join(missing_features)
+    text = text[:opening.end()] + insertion + text[opening.end():]
+
 manifest.write_text(text, encoding="utf-8")
 ET.parse(manifest)
 
@@ -25,7 +35,7 @@ if not gradle_kts.exists():
     raise RuntimeError("android/app/build.gradle.kts was not generated")
 
 gradle = gradle_kts.read_text(encoding="utf-8")
-marker = "// ANTU_POS_RELEASE_SIGNING_V158"
+marker = "// ANTU_POS_RELEASE_SIGNING_V160"
 
 # Remove the older ANTU POS signing block if this script is run on a reused Android folder.
 gradle = re.sub(
@@ -47,7 +57,7 @@ if marker not in gradle:
     insert_pos = android_pos + len("android {")
     signing_block = r'''
 
-    // ANTU_POS_RELEASE_SIGNING_V158
+    // ANTU_POS_RELEASE_SIGNING_V160
     // Codemagic beta has no commercial keystore variables. Never force getenv() to be non-null.
     val antuKeystorePath = System.getenv("CM_KEYSTORE_PATH").orEmpty()
     val antuKeystorePassword = System.getenv("CM_KEYSTORE_PASSWORD").orEmpty()
@@ -93,4 +103,4 @@ if marker not in gradle:
     gradle = gradle[:pos] + conditional + gradle[pos:]
 
 gradle_kts.write_text(gradle, encoding="utf-8")
-print("Android configured: permissions, LAN HTTP, safe beta signing and commercial keystore signing.")
+print("Android configured: permissions, LAN HTTP, LAN HTTP, camera compatibility, safe beta signing and commercial keystore signing.")

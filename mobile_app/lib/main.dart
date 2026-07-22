@@ -10,7 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() => runApp(const AntuMobile());
 
-const appVersion = '3.1.6-mobile.57';
+const appVersion = '3.1.6-mobile.60';
 const brand = Color(0xFF0F5CBD);
 const navy = Color(0xFF0B1F3A);
 const canvas = Color(0xFFF3F6FB);
@@ -292,8 +292,19 @@ class _ConnectPageState extends State<ConnectPage> {
       final connectionToken = token.text.trim();
       if (normalizedHost.isEmpty || connectionToken.isEmpty) throw const ApiException('Hãy nhập địa chỉ dạng http://IP:8765 và mã ghép nối một lần đang còn hạn.');
       final publicApi = ApiClient(normalizedHost, '');
-      final health = await publicApi.get('/health', null, const Duration(seconds: 6));
-      if (mounted) setState(() => message = 'Đã tìm thấy ${health['name'] ?? 'ANTU POS'}. Đang ghép nối...');
+      final health = Map<String, dynamic>.from(
+        await publicApi.get('/health', null, const Duration(seconds: 8)),
+      );
+      if (health['ok'] != true) {
+        throw const ApiException('Máy tính có phản hồi nhưng Mobile Server chưa sẵn sàng.');
+      }
+      final protocol = int.tryParse('${health['protocol'] ?? 0}') ?? 0;
+      if (protocol < 2) {
+        throw ApiException('Mobile Server quá cũ (protocol $protocol). Hãy chạy server của Module160.');
+      }
+      if (mounted) {
+        setState(() => message = 'Đã tìm thấy ${health['name'] ?? 'ANTU POS'} • protocol $protocol. Đang ghép nối...');
+      }
       final prefs = await SharedPreferences.getInstance();
       var deviceId = prefs.getString('device_id') ?? '';
       if (deviceId.isEmpty) {
@@ -313,7 +324,21 @@ class _ConnectPageState extends State<ConnectPage> {
       if (!mounted) return;
       Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => LoginPage(ApiClient(normalizedHost, deviceToken))));
     } catch (e) {
-      if (mounted) { final text='$e'; setState(() => message = text.contains('Failed host lookup') || text.contains('Connection refused') || text.contains('timed out') ? 'Không truy cập được máy tính. Hãy kiểm tra Mobile Server, cùng Wi-Fi, IP:8765 và Windows Firewall. Chi tiết: $text' : text); }
+      if (mounted) {
+        final text = '$e';
+        final lower = text.toLowerCase();
+        String friendly = text;
+        if (lower.contains('cleartext')) {
+          friendly = 'Android đang chặn kết nối HTTP nội bộ. Hãy build lại Module160 để bật LAN HTTP.';
+        } else if (lower.contains('failed host lookup')) {
+          friendly = 'Không tìm thấy địa chỉ máy tính. Chỉ nhập IP nội bộ, ví dụ http://192.168.1.10:8765.';
+        } else if (lower.contains('connection refused')) {
+          friendly = 'Đã tới đúng máy tính nhưng cổng 8765 chưa mở. Hãy chạy START_MOBILE_SERVER.bat.';
+        } else if (lower.contains('timed out') || lower.contains('timeout') || lower.contains('network is unreachable')) {
+          friendly = 'Điện thoại không tới được máy tính. Kiểm tra cùng Wi-Fi, tắt VPN/4G và mở Windows Firewall cổng 8765.';
+        }
+        setState(() => message = friendly);
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -460,7 +485,14 @@ class _DashboardTabState extends State<DashboardTab> {
   @override void initState() { super.initState(); load(); syncSub=ConnectionMonitor.syncEvents.stream.listen((_)=>load()); }
   @override void dispose(){syncSub?.cancel();super.dispose();}
   Future<void> load() async { try { final v = Map<String, dynamic>.from(await widget.api.get('/dashboard')); await offlineStore.saveDashboard(v); if (mounted) setState(() { data=v; error=''; }); } catch(e) { final cached=await offlineStore.loadDashboard(); if(mounted) setState(() { if(cached!=null)data=cached; error=cached==null?'$e':'Đang hiển thị dữ liệu gần nhất trên điện thoại'; }); } }
-  dynamic pick(List<String> keys, [dynamic fallback=0]) { for(final k in keys) if(data?.containsKey(k)==true) return data![k]; return fallback; }
+  dynamic pick(List<String> keys, [dynamic fallback = 0]) {
+    for (final k in keys) {
+      if (data?.containsKey(k) == true) {
+        return data![k];
+      }
+    }
+    return fallback;
+  }
   @override
   Widget build(BuildContext context) {
     if (data == null && error.isEmpty) return const Center(child: CircularProgressIndicator());
@@ -558,7 +590,7 @@ class _ScannerPageState extends State<ScannerPage> with WidgetsBindingObserver {
             }
           }
         },
-        errorBuilder: (context, error) => Center(
+        errorBuilder: (context, error, child) => Center(
           child: Padding(
             padding: const EdgeInsets.all(24),
             child: Column(mainAxisSize: MainAxisSize.min, children: [

@@ -1,0 +1,16 @@
+MODULE160 – WINDOWS ↔ ANDROID CONNECTION DIAGNOSTICS
+
+Phiên bản Android: 3.1.6+31660
+
+Đã sửa:
+- mobile_scanner 6.0.11 errorBuilder nhận đủ (context, error, child).
+- Lint vòng lặp Dart có đầy đủ dấu ngoặc nhọn.
+- Android cho phép HTTP LAN và khai báo quyền mạng/camera.
+- Màn hình kết nối kiểm tra /health, protocol và báo đúng nhóm lỗi.
+- Codemagic Beta/Commercial chuyển sang Module160.
+
+Quy trình thử:
+1. Chạy MO_CONG_FIREWALL_DIEN_THOAI.bat một lần bằng quyền Administrator.
+2. Chạy MO_KET_NOI_DIEN_THOAI_MOT_CHAM.bat.
+3. Trên điện thoại mở http://IP-MAY-TIN:8765/health.
+4. Nếu thấy JSON ok=true, quét QR hoặc nhập IP và mã ghép nối đang còn hạn.

@@ -1,6 +1,6 @@
 workflows:
   antu-pos-android-beta:
-    name: ANTU POS Android Beta 159
+    name: ANTU POS Android Beta 160
     instance_type: mac_mini_m2
     max_build_duration: 60
     environment:
@@ -23,13 +23,13 @@ workflows:
       - name: Prepare beta version
         script: |
           VERSION_NAME="3.1.6"
-          BUILD_NUMBER=$((31659000 + CM_BUILD_NUMBER))
+          BUILD_NUMBER=$((31660000 + CM_BUILD_NUMBER))
           echo "VERSION_NAME=$VERSION_NAME" >> "$CM_ENV"
           echo "BUILD_NUMBER=$BUILD_NUMBER" >> "$CM_ENV"
       - name: Validate beta signing fallback
         script: |
           python3 android_patch.py
-          grep -q "ANTU_POS_RELEASE_SIGNING_V158" android/app/build.gradle.kts
+          grep -q "ANTU_POS_RELEASE_SIGNING_V160" android/app/build.gradle.kts
           grep -q "signingConfigs.getByName(\"debug\")" android/app/build.gradle.kts
       - name: Build beta APK
         script: |
@@ -44,7 +44,7 @@ workflows:
       - $CM_EXPORT_DIR/**
 
   antu-pos-android-commercial-signed:
-    name: ANTU POS Android Commercial Signed 159
+    name: ANTU POS Android Commercial Signed 160
     instance_type: mac_mini_m2
     max_build_duration: 60
     environment:
@@ -78,7 +78,7 @@ workflows:
       - name: Prepare commercial version
         script: |
           VERSION_NAME="3.1.6"
-          BUILD_NUMBER=$((31659000 + CM_BUILD_NUMBER))
+          BUILD_NUMBER=$((31660000 + CM_BUILD_NUMBER))
           echo "VERSION_NAME=$VERSION_NAME" >> "$CM_ENV"
           echo "BUILD_NUMBER=$BUILD_NUMBER" >> "$CM_ENV"
       - name: Build signed APKs and AAB
@@ -114,7 +114,7 @@ workflows:
             "app": "ANTU POS Mobile",
             "version_name": "$VERSION_NAME",
             "version_code": $BUILD_NUMBER,
-            "module": 159,
+            "module": 160,
             "signed": true,
             "keystore_reference": "antu_pos_release",
             "recommended_direct_install": "ANTU_POS_v${VERSION_NAME}_build${BUILD_NUMBER}_ARM64_SIGNED.apk",

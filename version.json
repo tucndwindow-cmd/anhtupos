@@ -1,18 +1,18 @@
 {
   "name": "AN TU POS Professional",
   "version": "3.1.6",
-  "release": "Commercial Stable Windows + Android 3.1.6",
-  "module": 159,
+  "release": "Windows Android Connection Diagnostics 3.1.6",
+  "module": 160,
   "release_name": "AN TU POS Professional 3.1.6",
   "notes": [
-    "Sửa lỗi Codemagic beta getenv(...) must not be null trong Gradle Kotlin",
-    "Beta APK tự dùng debug signing khi chưa có keystore thương mại",
-    "Commercial workflow chỉ chạy khi đủ biến CM_KEYSTORE_* và kiểm tra keystore trước build",
-    "Giữ nguyên ổn định Desktop, SQLite, QR pairing và hàng đợi Android ngoại tuyến",
-    "Bổ sung kiểm tra tĩnh cấu hình Android signing trước khi phát hành"
+    "Sửa lỗi biên dịch mobile_scanner 6.0.11: errorBuilder dùng đúng 3 tham số",
+    "Sửa lint curly_braces_in_flow_control_structures làm Codemagic dừng ở Analyze and test",
+    "Bổ sung chẩn đoán rõ lỗi IP, cổng 8765, HTTP cleartext, Wi-Fi và phiên bản protocol",
+    "Bổ sung Android CAMERA, INTERNET, ACCESS_NETWORK_STATE và camera feature tùy chọn",
+    "Giữ nguyên Desktop, SQLite, pairing một lần, quản lý thiết bị và đồng bộ ngoại tuyến"
   ],
   "mobile_api_version": "3.1.6",
-  "mobile_app_version": "3.1.6+31658",
-  "mobile_module": "Module158",
-  "android_build": 31659
+  "mobile_app_version": "3.1.6+31660",
+  "mobile_module": "Module160",
+  "android_build": 31660
 }
