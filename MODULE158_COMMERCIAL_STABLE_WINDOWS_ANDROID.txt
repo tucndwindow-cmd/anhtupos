@@ -1,0 +1,22 @@
+ANTU POS MODULE158 - COMMERCIAL STABLE WINDOWS + ANDROID
+Version: 3.1.6+31658
+
+Mục tiêu:
+- Sửa dứt điểm lỗi Codemagic: getenv(...) must not be null.
+- Cho phép workflow Beta tạo APK khi chưa cấu hình keystore thương mại.
+- Giữ workflow Commercial Signed dùng keystore Codemagic khi có đủ CM_KEYSTORE_*.
+- Giữ nguyên kiến trúc và dữ liệu Desktop Module157.
+
+Cơ chế ký Android:
+1. Beta 158:
+   - Không yêu cầu keystore thương mại.
+   - build.gradle.kts tự dùng debug signing làm phương án dự phòng.
+   - Chỉ dùng để cài thử nội bộ.
+2. Commercial Signed 158:
+   - Yêu cầu Codemagic code-signing reference: antu_pos_release.
+   - Kiểm tra CM_KEYSTORE_PATH, CM_KEYSTORE_PASSWORD, CM_KEY_ALIAS, CM_KEY_PASSWORD.
+   - Xuất Universal APK, APK theo ABI và Google Play AAB.
+   - Xác minh chữ ký và tạo SHA256SUMS.txt.
+
+Workflow cần chạy trước:
+ANTU POS Android Beta 158

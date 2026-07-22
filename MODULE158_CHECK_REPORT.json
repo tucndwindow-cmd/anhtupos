@@ -1,0 +1,47 @@
+{
+  "module": 158,
+  "passed": 8,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "Không dùng getenv ép null",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Có fallback debug signing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Có commercial signing riêng",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Workflow Beta 158",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Workflow Commercial 158",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Build number 31658",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Pubspec 31658",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Version Module158",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

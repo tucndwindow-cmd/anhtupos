@@ -1,17 +1,17 @@
 {
   "name": "AN TU POS Professional",
   "version": "3.1.6",
-  "release": "Stable Windows + Android 3.1.6",
-  "module": "Module157",
+  "release": "Commercial Stable Windows + Android 3.1.6",
+  "module": "Module158",
   "release_name": "AN TU POS Professional 3.1.6",
   "notes": [
-    "Ngăn mở trùng nhiều tiến trình Desktop để giảm SQLite lock",
-    "Kiểm tra nhanh database và sao lưu an toàn trước khi mở ứng dụng",
-    "Ghi crash log và startup report trong AppData",
-    "Android tự thử kết nối lại khi Wi-Fi chập chờn và giữ hàng đợi ngoại tuyến",
-    "Bổ sung bộ kiểm tra ổn định Desktop, database và Mobile Server"
+    "Sửa lỗi Codemagic beta getenv(...) must not be null trong Gradle Kotlin",
+    "Beta APK tự dùng debug signing khi chưa có keystore thương mại",
+    "Commercial workflow chỉ chạy khi đủ biến CM_KEYSTORE_* và kiểm tra keystore trước build",
+    "Giữ nguyên ổn định Desktop, SQLite, QR pairing và hàng đợi Android ngoại tuyến",
+    "Bổ sung kiểm tra tĩnh cấu hình Android signing trước khi phát hành"
   ],
   "mobile_api_version": "3.1.6",
-  "mobile_app_version": "3.1.6+31657",
-  "mobile_module": "Module157"
+  "mobile_app_version": "3.1.6+31658",
+  "mobile_module": "Module158"
 }

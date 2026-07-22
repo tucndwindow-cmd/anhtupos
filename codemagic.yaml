@@ -1,6 +1,6 @@
 workflows:
   antu-pos-android-beta:
-    name: ANTU POS Android Beta 157
+    name: ANTU POS Android Beta 158
     instance_type: mac_mini_m2
     max_build_duration: 60
     environment:
@@ -23,12 +23,17 @@ workflows:
       - name: Prepare beta version
         script: |
           VERSION_NAME="3.1.6"
-          BUILD_NUMBER=$((31657000 + CM_BUILD_NUMBER))
+          BUILD_NUMBER=$((31658000 + CM_BUILD_NUMBER))
           echo "VERSION_NAME=$VERSION_NAME" >> "$CM_ENV"
           echo "BUILD_NUMBER=$BUILD_NUMBER" >> "$CM_ENV"
+      - name: Validate beta signing fallback
+        script: |
+          python3 android_patch.py
+          grep -q "ANTU_POS_RELEASE_SIGNING_V158" android/app/build.gradle.kts
+          grep -q "signingConfigs.getByName(\"debug\")" android/app/build.gradle.kts
       - name: Build beta APK
         script: |
-          # Flutter's generated debug signing remains suitable for internal testing only.
+          # Internal beta uses debug signing only when commercial secrets are absent.
           flutter build apk --release --build-name="$VERSION_NAME" --build-number="$BUILD_NUMBER"
       - name: Export beta APK
         script: |
@@ -39,7 +44,7 @@ workflows:
       - $CM_EXPORT_DIR/**
 
   antu-pos-android-commercial-signed:
-    name: ANTU POS Android Commercial Signed 157
+    name: ANTU POS Android Commercial Signed 158
     instance_type: mac_mini_m2
     max_build_duration: 60
     environment:
@@ -73,7 +78,7 @@ workflows:
       - name: Prepare commercial version
         script: |
           VERSION_NAME="3.1.6"
-          BUILD_NUMBER=$((31657000 + CM_BUILD_NUMBER))
+          BUILD_NUMBER=$((31658000 + CM_BUILD_NUMBER))
           echo "VERSION_NAME=$VERSION_NAME" >> "$CM_ENV"
           echo "BUILD_NUMBER=$BUILD_NUMBER" >> "$CM_ENV"
       - name: Build signed APKs and AAB
@@ -109,7 +114,7 @@ workflows:
             "app": "ANTU POS Mobile",
             "version_name": "$VERSION_NAME",
             "version_code": $BUILD_NUMBER,
-            "module": 157,
+            "module": 158,
             "signed": true,
             "keystore_reference": "antu_pos_release",
             "recommended_direct_install": "ANTU_POS_v${VERSION_NAME}_build${BUILD_NUMBER}_ARM64_SIGNED.apk",

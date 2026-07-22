@@ -4,7 +4,6 @@ import xml.etree.ElementTree as ET
 
 manifest = Path("android/app/src/main/AndroidManifest.xml")
 text = manifest.read_text(encoding="utf-8")
-
 permissions = [
     '<uses-permission android:name="android.permission.INTERNET" />',
     '<uses-permission android:name="android.permission.CAMERA" />',
@@ -21,48 +20,77 @@ if 'android:usesCleartextTraffic=' not in text:
 manifest.write_text(text, encoding="utf-8")
 ET.parse(manifest)
 
-# Flutter stable currently creates build.gradle.kts. Patch release signing so Codemagic's
-# CM_KEYSTORE_* variables are used only in CI; local debug builds remain unaffected.
 gradle_kts = Path("android/app/build.gradle.kts")
-if gradle_kts.exists():
-    gradle = gradle_kts.read_text(encoding="utf-8")
-    marker = "// ANTU_POS_RELEASE_SIGNING"
-    if marker not in gradle:
-        android_pos = gradle.find("android {")
-        if android_pos < 0:
-            raise RuntimeError("Cannot find android block in build.gradle.kts")
-        insert_pos = android_pos + len("android {")
-        signing_block = r'''
+if not gradle_kts.exists():
+    raise RuntimeError("android/app/build.gradle.kts was not generated")
 
-    // ANTU_POS_RELEASE_SIGNING
+gradle = gradle_kts.read_text(encoding="utf-8")
+marker = "// ANTU_POS_RELEASE_SIGNING_V158"
+
+# Remove the older ANTU POS signing block if this script is run on a reused Android folder.
+gradle = re.sub(
+    r'\n\s*// ANTU_POS_RELEASE_SIGNING\n\s*signingConfigs\s*\{.*?\n\s*\}\n',
+    '\n',
+    gradle,
+    flags=re.DOTALL,
+)
+gradle = re.sub(
+    r'\n\s*signingConfig\s*=\s*signingConfigs\.getByName\("release"\)',
+    '',
+    gradle,
+)
+
+if marker not in gradle:
+    android_pos = gradle.find("android {")
+    if android_pos < 0:
+        raise RuntimeError("Cannot find android block in build.gradle.kts")
+    insert_pos = android_pos + len("android {")
+    signing_block = r'''
+
+    // ANTU_POS_RELEASE_SIGNING_V158
+    // Codemagic beta has no commercial keystore variables. Never force getenv() to be non-null.
+    val antuKeystorePath = System.getenv("CM_KEYSTORE_PATH").orEmpty()
+    val antuKeystorePassword = System.getenv("CM_KEYSTORE_PASSWORD").orEmpty()
+    val antuKeyAlias = System.getenv("CM_KEY_ALIAS").orEmpty()
+    val antuKeyPassword = System.getenv("CM_KEY_PASSWORD").orEmpty()
+    val antuHasReleaseSigning = antuKeystorePath.isNotBlank() &&
+        antuKeystorePassword.isNotBlank() &&
+        antuKeyAlias.isNotBlank() &&
+        antuKeyPassword.isNotBlank()
+
     signingConfigs {
-        create("release") {
-            if (System.getenv("CI") == "true") {
-                storeFile = file(System.getenv("CM_KEYSTORE_PATH"))
-                storePassword = System.getenv("CM_KEYSTORE_PASSWORD")
-                keyAlias = System.getenv("CM_KEY_ALIAS")
-                keyPassword = System.getenv("CM_KEY_PASSWORD")
+        create("antuRelease") {
+            if (antuHasReleaseSigning) {
+                storeFile = file(antuKeystorePath)
+                storePassword = antuKeystorePassword
+                keyAlias = antuKeyAlias
+                keyPassword = antuKeyPassword
             }
         }
     }
 '''
-        gradle = gradle[:insert_pos] + signing_block + gradle[insert_pos:]
+    gradle = gradle[:insert_pos] + signing_block + gradle[insert_pos:]
 
-        release_pattern = re.compile(r'(getByName\("release"\)\s*\{)', re.MULTILINE)
-        match = release_pattern.search(gradle)
+    release_patterns = [
+        re.compile(r'(getByName\("release"\)\s*\{)', re.MULTILINE),
+        re.compile(r'(release\s*\{)', re.MULTILINE),
+    ]
+    match = None
+    for pattern in release_patterns:
+        match = pattern.search(gradle)
         if match:
-            pos = match.end()
-            gradle = gradle[:pos] + '\n            signingConfig = signingConfigs.getByName("release")' + gradle[pos:]
-        else:
-            # New Flutter templates usually contain buildTypes { release { ... } }.
-            release_pattern = re.compile(r'(release\s*\{)', re.MULTILINE)
-            match = release_pattern.search(gradle)
-            if not match:
-                raise RuntimeError("Cannot find release build type in build.gradle.kts")
-            pos = match.end()
-            gradle = gradle[:pos] + '\n            signingConfig = signingConfigs.getByName("release")' + gradle[pos:]
-        gradle_kts.write_text(gradle, encoding="utf-8")
-else:
-    raise RuntimeError("android/app/build.gradle.kts was not generated")
+            break
+    if not match:
+        raise RuntimeError("Cannot find release build type in build.gradle.kts")
+    pos = match.end()
+    conditional = '''
+            // Beta falls back to Flutter debug signing; commercial CI uses the uploaded keystore.
+            signingConfig = if (antuHasReleaseSigning) {
+                signingConfigs.getByName("antuRelease")
+            } else {
+                signingConfigs.getByName("debug")
+            }'''
+    gradle = gradle[:pos] + conditional + gradle[pos:]
 
-print("Android configured: Camera, Internet, LAN HTTP and Codemagic release signing.")
+gradle_kts.write_text(gradle, encoding="utf-8")
+print("Android configured: permissions, LAN HTTP, safe beta signing and commercial keystore signing.")
