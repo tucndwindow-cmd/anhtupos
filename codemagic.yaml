@@ -31,4 +31,5 @@ workflows:
     artifacts:
       - mobile_app/build/app/outputs/flutter-apk/*.apk
       - mobile_app/build/app/outputs/bundle/release/*.aab
-      - flutter_drive.log
+      - mobile_app/build/app/outputs/mapping/release/mapping.txt
+      - mobile_app/flutter_drive.log
